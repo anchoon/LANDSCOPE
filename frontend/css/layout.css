@@ -1,0 +1,82 @@
+body {
+  font-family: Arial, "Malgun Gothic", "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.main {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+}
+
+.topbar {
+  height: var(--topbar-h);
+  padding: 0 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 15;
+}
+
+.topbar-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+
+.scroll-section {
+  scroll-margin-top: calc(var(--topbar-h) + 18px);
+  margin-top: 32px;
+}
+
+.scroll-section:first-child {
+  margin-top: 0;
+}
+
+.section-head {
+  margin: 24px 0 14px;
+}
+
+.section-head h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.section-head p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 28px 80px;
+}
+
+/* 초대형 와이드 모니터(예: 1920px~2560px+)에서도 너무 듬성듬성해 보이지 않게 여백만 살짝 확보 */
+@media (min-width: 1600px) {
+  .content {
+    padding: 28px 36px 88px;
+  }
+}

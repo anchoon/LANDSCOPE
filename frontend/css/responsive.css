@@ -1,0 +1,253 @@
+/* ========================================
+   기본 설정
+======================================== */
+
+.bottom-nav {
+    display: none;
+}
+
+/* ========================================
+   태블릿 반응형 (1024px 이하)
+======================================== */
+
+@media (max-width: 1024px) {
+    .search-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .app {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* 본문(배너·대시보드)을 먼저, 사이드바 버튼을 그 아래로 */
+    .main {
+        order: 1;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .sidebar {
+        order: 2;
+        position: static;
+        width: 100%;
+        height: auto;
+        margin-left: 0;
+        padding: 12px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .logo,
+    .logo-sub,
+    .nav-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-item {
+        flex: 1 1 calc(33.333% - 8px);
+        min-width: 110px;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* ========================================
+   모바일·앱 반응형 (768px 이하)
+======================================== */
+
+@media (max-width: 768px) {
+    :root {
+        --topbar-h: 56px;
+    }
+
+    .app {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .main {
+        order: 1;
+        width: 100%;
+        margin-left: 0;
+        padding-bottom: 136px; /* 하단 네비(62px) + 사이드바 여백 확보 */
+    }
+
+    .sidebar {
+        order: 2;
+        position: static;
+        width: 100%;
+        height: auto;
+        margin-left: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 12px 16px;
+        overflow: visible;
+        white-space: normal;
+    }
+
+    .logo,
+    .logo-sub,
+    .nav-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-item {
+        width: 100%;
+        padding: 8px 10px;
+        justify-content: center;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .content {
+        padding: 18px 16px 24px;
+    }
+
+    /* 대시보드 */
+    .hero-banner {
+        padding: 24px 20px;
+    }
+
+    .hero-banner h1 {
+        font-size: 22px;
+    }
+
+    /* 검색 영역 */
+    .range-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* 검색 결과 */
+    .item-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .item-right {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* 모바일 하단 메뉴 */
+    .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 62px;
+        padding-bottom: env(safe-area-inset-bottom);
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        z-index: 30;
+    }
+
+    .bottom-nav button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 10px;
+        color: var(--muted);
+    }
+
+    .bottom-nav button.active {
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .bottom-nav b {
+        font-size: 16px;
+    }
+
+    /* AI 상담 위젯 (모바일) */
+    .ai-widget {
+        right: 10px;
+        left: auto;
+        bottom: 72px;
+        width: 260px;
+        min-width: 210px;
+        max-width: calc(100vw - 20px);
+        max-height: calc(100vh - 140px);
+        border-radius: 12px;
+        z-index: 2000;
+    }
+
+    .ai-widget.is-compact {
+        width: 165px;
+    }
+
+    .ai-widget-header {
+        padding: 8px 10px;
+    }
+
+    .ai-widget-header strong {
+        font-size: 12px;
+    }
+
+    .ai-widget-header span {
+        font-size: 10px;
+    }
+
+    .ai-widget-body {
+        padding: 8px 10px 12px;
+    }
+
+    .ai-widget-body > p {
+        font-size: 11px;
+    }
+
+    .ai-start-btn {
+        margin-top: 8px;
+        padding: 7px 10px;
+        font-size: 11px;
+        border-radius: 8px;
+    }
+
+    .ai-messages {
+        min-height: 65px;
+        gap: 6px;
+    }
+
+    .ai-msg {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+
+    .ai-form input {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .ai-form button {
+        padding: 6px 9px;
+        font-size: 11px;
+    }
+
+    .ai-open-btn {
+        right: 10px;
+        bottom: 72px;
+        padding: 7px 12px;
+        font-size: 11px;
+        z-index: 1999;
+    }
+}

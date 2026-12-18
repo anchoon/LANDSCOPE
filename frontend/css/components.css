@@ -1,0 +1,206 @@
+/* 플로팅 AI 상담 위젯 */
+.ai-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 40px;
+  width: 350px;
+  height: auto;
+  min-width: 280px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 56px);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+  z-index: 2000;
+  display: none;
+  flex-direction: column;
+}
+
+.ai-widget.is-open {
+  display: flex;
+}
+
+/* 축소(-) 상태 */
+.ai-widget.is-compact {
+  width: 220px;
+  height: auto !important;
+  min-height: 0;
+}
+
+.ai-widget.is-compact .ai-widget-body,
+.ai-widget.is-compact .ai-resize-handle {
+  display: none;
+}
+
+/* 채팅 시작 후엔 중복 안내/버튼 숨김 */
+.ai-widget.is-chatting .ai-widget-body > p,
+.ai-widget.is-chatting .ai-start-btn {
+  display: none;
+}
+
+/* 채팅 중일 때 기본 높이 확보 */
+.ai-widget.is-chatting {
+  height: 360px;
+  min-height: 220px;
+}
+
+.ai-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #101b2d;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.ai-widget-header strong {
+  display: block;
+  font-size: 14px;
+}
+
+.ai-widget-header span {
+  display: block;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.ai-widget-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ai-widget-actions button {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ai-widget-actions button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ai-widget-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #ffffff;
+}
+
+.ai-widget-body > p {
+  margin: 0;
+  font-size: 13px;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+.ai-start-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ai-chat-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ai-messages {
+  flex: 1 1 auto;
+  min-height: 140px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.ai-msg {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ai-msg--user {
+  align-self: flex-end;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.ai-msg--assistant {
+  align-self: flex-start;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.ai-form {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ai-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.ai-form button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #101b2d;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* 노란 줄 영역(핸들바 및 아래 여백) 제거 */
+.ai-resize-handle {
+  display: none !important;
+}
+
+.ai-open-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #101b2d;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+  cursor: pointer;
+  z-index: 1999;
+}

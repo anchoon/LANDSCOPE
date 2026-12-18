@@ -1,0 +1,21 @@
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --navy: #101b2d;
+  --navy-soft: #1d2d46;
+  --primary: #2859d8;
+  --primary-soft: #eef3ff;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --text: #192438;
+  --muted: #6e7a8f;
+  --border: #e5e9f0;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+
+  --sidebar-w: 240px;
+  --topbar-h: 68px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
