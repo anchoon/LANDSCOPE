@@ -1,17 +1,22 @@
-import { escapeHTML } from "./utils.js";
+import { escapeHTML } from "../core/utils.js";
 
 export function renderRegionChart(trendData, isLive = false) {
   const container = document.getElementById("regionChart");
   const badge = document.getElementById("chartBadge");
   const footnote = document.getElementById("chartFootnote");
 
-  if (!container || !Array.isArray(trendData) || trendData.length === 0) return;
+  if (!container || !Array.isArray(trendData)) return;
 
-  if (badge) badge.textContent = isLive ? "실시간/집계" : "예시 데이터";
+  if (badge) badge.textContent = isLive ? "실거래 집계" : "API 미연결";
   if (footnote) {
     footnote.textContent = isLive
-      ? "수집된 거래 데이터 기준 집계입니다."
-      : "디자인 예시이며 실제 거래 통계가 아닙니다.";
+      ? "현재 선택 지역의 국토교통부 실거래 건수를 법정동별로 집계했습니다."
+      : "백엔드와 국토교통부 API를 연결하면 실거래 건수가 표시됩니다.";
+  }
+
+  if (trendData.length === 0) {
+    container.innerHTML = `<div class="empty-box">표시할 실거래 자료가 없습니다.</div>`;
+    return;
   }
 
   const maxCount = Math.max(...trendData.map((d) => Number(d.count) || 0), 1);
@@ -52,13 +57,21 @@ export function renderRegionChart(trendData, isLive = false) {
   };
 }
 
-export function applyDataModeUI(isLive) {
+export function applyDataModeUI(isLive, error = "", warnings = []) {
   const modeLabel = document.getElementById("dataModeLabel");
   const noticeBanner = document.getElementById("dataNoticeBanner");
   if (modeLabel) {
-    modeLabel.textContent = isLive ? "API 연동 모드" : "샘플 데이터 모드";
+    modeLabel.textContent = isLive
+      ? warnings.length ? "실거래 API 일부 연결" : "실거래 API 연결됨"
+      : "API 확인 필요";
   }
-  if (noticeBanner && isLive) {
-    noticeBanner.style.display = "none";
+  if (noticeBanner) {
+    noticeBanner.style.display = "";
+    noticeBanner.querySelector("strong").textContent = isLive
+      ? warnings.length ? "일부 거래 자료만 조회됨" : "실거래 자료 안내"
+      : "API 연결 안내";
+    noticeBanner.querySelector("p").textContent = isLive
+      ? `${warnings.length ? `${warnings.join(" · ")}. ` : ""}국토교통부 아파트 실거래 자료입니다. 현재 판매 중인 매물이 아니며, 시세·교통 정보는 포함되지 않습니다.`
+      : error || "백엔드 API 연결 및 공공데이터포털 서비스 키 설정을 확인해 주세요.";
   }
 }

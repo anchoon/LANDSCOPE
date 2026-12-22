@@ -1,4 +1,7 @@
-fastapi
+﻿fastapi
 uvicorn[standard]
 httpx
 python-dotenv
+supabase>=2,<3
+
+tzdata

@@ -1,4 +1,49 @@
-export function initAiWidget() {
+import { askAI } from "../core/api.js";
+
+function formatToolSources(tools = {}) {
+  const sources = [];
+  if (tools.weather) {
+    sources.push(tools.weather.ok
+      ? `${tools.weather.source} · ${tools.weather.time || "현재 관측"}`
+      : `날씨 미조회: ${tools.weather.error}`);
+  }
+  if (tools.exchange) {
+    sources.push(tools.exchange.ok
+      ? `${tools.exchange.source} · ${tools.exchange.date || "기준일 미확인"}`
+      : `환율 미조회: ${tools.exchange.error}`);
+  }
+  if (tools.nearby) {
+    const categories = (tools.nearby.categories || [])
+      .map((item) => `${item.category} ${item.places.length}곳`)
+      .join(", ");
+    sources.push(tools.nearby.ok
+      ? `${tools.nearby.source} · ${categories}`
+      : `주변 장소 미조회: ${tools.nearby.error}`);
+  }
+  if (tools.transactions) {
+    sources.push(`${tools.transactions.source} · 실거래 ${tools.transactions.count}건`);
+  }
+  return sources;
+}
+
+function toTransactionContext(items) {
+  return (Array.isArray(items) ? items : []).slice(0, 20).map((item) => ({
+    name: item.name || "단지명 미확인",
+    region: item.region || "",
+    district: item.district || "",
+    dealType: item.dealType || "",
+    priceMan: Number(item.priceMan) || 0,
+    monthlyRentMan: Number(item.monthlyRentMan) || 0,
+    area: Number(item.area) || null,
+    floor: Number(item.floor) || null,
+    dealDate: item.dealDate || "",
+    cancelled: Boolean(item.cancelled),
+    isCurrentListing: Boolean(item.isCurrentListing),
+    source: item.source || "국토교통부 실거래가 공개시스템",
+  }));
+}
+
+export function initAiWidget({ getUserCoords = () => null, getTransactions = () => [] } = {}) {
   const widget = document.getElementById("aiWidget");
   const closeBtn = document.getElementById("aiCloseBtn");
   const startBtn = document.getElementById("aiStartBtn");
@@ -86,6 +131,7 @@ export function initAiWidget() {
       const form = panel.querySelector("#aiForm");
       const input = panel.querySelector("#aiInput");
       const messages = panel.querySelector("#aiMessages");
+      const conversation = [];
 
       const scrollDown = () => {
         messages.scrollTop = messages.scrollHeight;
@@ -113,15 +159,23 @@ export function initAiWidget() {
         const replyEl = addMsg("assistant", "답변 생성 중...");
 
         try {
-          const res = await fetch("http://127.0.0.1:8000/api/ai/ask", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ prompt }),
+          const coords = getUserCoords();
+          const data = await askAI(prompt, {
+            history: conversation.slice(-8),
+            latitude: coords?.lat,
+            longitude: coords?.lng,
+            transactions: toTransactionContext(getTransactions()),
           });
-          const text = await res.text();
-          if (!res.ok) throw new Error(`HTTP ${res.status}: ${text || "빈 응답"}`);
-          const data = text ? JSON.parse(text) : {};
-          replyEl.textContent = data.answer || "응답을 받지 못했습니다.";
+          if (!data.ok) throw new Error(data.answer || "AI 응답을 받지 못했습니다.");
+          const answer = data.answer || "응답을 받지 못했습니다.";
+          const sourceNotes = formatToolSources(data.tools);
+          replyEl.textContent = sourceNotes.length
+            ? `${answer}\n\n자료 확인: ${sourceNotes.join(" · ")}`
+            : answer;
+          conversation.push(
+            { role: "user", content: prompt },
+            { role: "assistant", content: answer }
+          );
         } catch (err) {
           replyEl.textContent = `연결 오류: ${err.message}`;
         } finally {

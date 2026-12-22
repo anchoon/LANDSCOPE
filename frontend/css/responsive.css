@@ -22,44 +22,6 @@
     .dashboard-two-col {
         grid-template-columns: 1fr;
     }
-
-    .app {
-        display: flex;
-        flex-direction: column;
-    }
-
-    /* 본문(배너·대시보드)을 먼저, 사이드바 버튼을 그 아래로 */
-    .main {
-        order: 1;
-        width: 100%;
-        margin-left: 0;
-    }
-
-    .sidebar {
-        order: 2;
-        position: static;
-        width: 100%;
-        height: auto;
-        margin-left: 0;
-        padding: 12px 16px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .logo,
-    .logo-sub,
-    .nav-title,
-    .sidebar-bottom {
-        display: none;
-    }
-
-    .nav-item {
-        flex: 1 1 calc(33.333% - 8px);
-        min-width: 110px;
-        justify-content: center;
-        text-align: center;
-    }
 }
 
 /* ========================================
@@ -71,43 +33,14 @@
         --topbar-h: 56px;
     }
 
-    .app {
-        display: flex;
-        flex-direction: column;
-    }
-
     .main {
-        order: 1;
         width: 100%;
         margin-left: 0;
-        padding-bottom: 136px; /* 하단 네비(62px) + 사이드바 여백 확보 */
+        padding-bottom: calc(78px + env(safe-area-inset-bottom));
     }
 
     .sidebar {
-        order: 2;
-        position: static;
-        width: 100%;
-        height: auto;
-        margin-left: 0;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        padding: 12px 16px;
-        overflow: visible;
-        white-space: normal;
-    }
-
-    .logo,
-    .logo-sub,
-    .nav-title,
-    .sidebar-bottom {
         display: none;
-    }
-
-    .nav-item {
-        width: 100%;
-        padding: 8px 10px;
-        justify-content: center;
     }
 
     .topbar {
@@ -127,15 +60,37 @@
         font-size: 22px;
     }
 
+    .hero-img {
+        width: 70%;
+        opacity: 0.22;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
     /* 검색 영역 */
     .range-grid {
         grid-template-columns: 1fr;
+    }
+
+    .search-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     /* 검색 결과 */
     .item-row {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .item-row > div:first-child {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .item-meta {
+        overflow-wrap: anywhere;
     }
 
     .item-right {
@@ -147,20 +102,29 @@
 
     /* 모바일 하단 메뉴 */
     .bottom-nav {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        display: flex;
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
-        height: 62px;
+        height: calc(62px + env(safe-area-inset-bottom));
         padding-bottom: env(safe-area-inset-bottom);
         background: var(--surface);
         border-top: 1px solid var(--border);
         z-index: 30;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .bottom-nav::-webkit-scrollbar {
+        display: none;
     }
 
     .bottom-nav button {
+        flex: 0 0 64px;
+        min-width: 64px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -249,5 +213,43 @@
         padding: 7px 12px;
         font-size: 11px;
         z-index: 1999;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .content {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .topbar-note {
+        max-width: 126px;
+        text-align: right;
+    }
+
+    .hero-banner {
+        padding: 22px 18px;
+    }
+
+    .hero-banner h1 {
+        font-size: 20px;
+    }
+
+    .hero-banner p {
+        max-width: 90%;
+        font-size: 12px;
+    }
+
+    .quick-service-grid {
+        gap: 8px;
+    }
+
+    .service-card {
+        min-width: 0;
+        padding: 12px;
     }
 }

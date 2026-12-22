@@ -5,7 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#101b2d" />
-  <title>집벤저스 | 부동산 통합 플랫폼</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <meta name="description" content="집벤저스 - 실거래 데이터와 주거 정보, 예산별 탐색과 커뮤니티를 한곳에서 확인하는 주거생활 플랫폼" />
+
+  <title>집벤저스 | 주거생활 탐색 플랫폼</title>
 
   <link rel="stylesheet" href="css/reset.css" />
   <link rel="stylesheet" href="css/variables.css" />
@@ -15,58 +19,342 @@
   <link rel="stylesheet" href="css/dashboard.css" />
   <link rel="stylesheet" href="css/search.css" />
   <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="css/chat.css" />
   <link rel="stylesheet" href="css/responsive.css" />
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  <style>
+    html,
+    body {
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .app {
+      min-height: 100dvh;
+      display: block;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 248px;
+      min-width: 248px;
+      height: 100dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      z-index: 40;
+    }
+
+    .main {
+      margin-left: 248px;
+      min-width: 0;
+      overflow: visible;
+    }
+
+    .main>.topbar {
+      display: none !important;
+    }
+
+    .content {
+      overflow: visible;
+      padding-bottom: 140px;
+    }
+
+    .scroll-section {
+      display: block !important;
+      visibility: visible !important;
+      scroll-margin-top: 24px;
+    }
+
+    .scroll-section+.scroll-section:not(#sec-chat) {
+      margin-top: 28px;
+    }
+
+    .dashboard-map-block {
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .dock {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      display: flex;
+      gap: 10px;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-bar button.active {
+      background: var(--primary, #2563eb);
+      color: #ffffff;
+      border-color: var(--primary, #2563eb);
+    }
+
+    .home-intro {
+      margin-bottom: 24px;
+    }
+
+    .home-intro h2 {
+      margin-bottom: 6px;
+    }
+
+    .home-intro p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .service-section {
+      margin-top: 30px;
+    }
+
+    .service-section .section-head {
+      margin-bottom: 14px;
+    }
+
+    .data-disclaimer {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .status-panel {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+    }
+
+    .status-panel strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .status-panel p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .community-placeholder {
+      margin-top: 16px;
+      padding: 22px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .community-placeholder strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text, #1e293b);
+    }
+
+    .bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        margin-left: 0;
+      }
+
+      .content {
+        padding-bottom: 110px;
+      }
+
+      .dock {
+        bottom: 82px;
+        right: 14px;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 80;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 2px;
+        padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+        background: #ffffff;
+        border-top: 1px solid var(--border);
+      }
+
+      .bottom-nav .nav-item {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 5px 2px;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+
+      .bottom-nav .nav-item b {
+        font-size: 19px;
+        line-height: 1;
+      }
+
+      .home-intro {
+        margin-bottom: 18px;
+      }
+
+      .service-section {
+        margin-top: 24px;
+      }
+    }
+  </style>
 </head>
 
 <body>
   <div class="app">
+
+    <!-- =====================================
+         PC SIDEBAR
+    ====================================== -->
     <aside class="sidebar" aria-label="주요 메뉴">
+
       <div class="logo">집<span>벤저스</span></div>
-      <div class="logo-sub">부동산 통합 플랫폼</div>
+      <div class="logo-sub">2040 주거생활 탐색 플랫폼</div>
 
-      <div class="nav-title">MAIN</div>
-      <button type="button" class="nav-item active" data-target="sec-dashboard">⌂ 대시보드</button>
-      <button type="button" class="nav-item" data-target="sec-search">⌕ 부동산 검색</button>
-      <button type="button" class="nav-item" data-target="sec-recommend">✦ AI 맞춤 추천</button>
-      <button type="button" class="nav-item" data-target="sec-public">▤ 온비드 공매</button>
-      <button type="button" class="nav-item" data-target="sec-map">◎ 지도·GPS</button>
+      <div class="nav-title">HOME</div>
 
-      <div class="nav-title">MY PROPERTY</div>
-      <button type="button" class="nav-item" data-target="sec-favorites">♡ 관심 물건</button>
-      <button type="button" class="nav-item" data-target="sec-statistics">▥ 시장 통계</button>
-      <button type="button" class="nav-item" data-target="sec-ai">◷ AI 상담</button>
+      <button type="button" class="nav-item active" data-target="sec-dashboard">
+        ⌂ 홈 대시보드
+      </button>
+
+      <div class="nav-title">EXPLORE · 주거 탐색</div>
+
+      <button type="button" class="nav-item" data-target="sec-map">
+        ◎ 지도 탐색
+      </button>
+
+      <button type="button" class="nav-item" data-target="sec-search">
+        ⌕ 실거래 검색
+      </button>
+
+      <button type="button" class="nav-item" data-target="sec-recommend">
+        ✦ 예산별 탐색
+      </button>
+
+      <button type="button" class="nav-item" data-target="sec-statistics">
+        ▥ 시장 통계
+      </button>
+
+      <button type="button" class="nav-item" data-target="sec-relative-price">
+        ◈ 상대가격 분석
+      </button>
+
+      <div class="nav-title">HOUSING · 주거 정보</div>
+
+      <button type="button" class="nav-item" data-target="sec-housing">
+        ⌂ 청약·공공임대
+      </button>
+
+      <button type="button" class="nav-item" data-target="sec-public">
+        ▤ 온비드 공매
+      </button>
+
+      <div class="nav-title">COMMUNITY · 커뮤니티</div>
+
+      <button type="button" class="nav-item" data-target="sec-chat">
+        ▣ 익명 라운지
+      </button>
+
+      <button type="button" class="nav-item" data-target="sec-board">
+        ▤ 커뮤니티 게시판
+      </button>
+
+      <div class="nav-title">MY SPACE · 내 공간</div>
+
+      <button type="button" class="nav-item" data-target="sec-favorites">
+        ♡ 관심 물건
+      </button>
+
+      <div class="nav-title">AI SERVICE</div>
+
+      <button type="button" class="nav-item" data-target="sec-ai">
+        ✦ AI 주거 상담
+      </button>
 
       <div class="sidebar-bottom">
         집벤저스 FREE BETA<br />
-        API 연결 준비 중
+        <span id="apiStatus" role="status">백엔드 확인 중...</span>
       </div>
+
     </aside>
 
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
     <main class="main">
-      <header class="topbar">
-        <div class="topbar-title">대시보드</div>
-        <div class="topbar-right">
-          <span class="beta">BETA</span>
-          <span id="dataModeLabel" class="topbar-note">샘플 데이터 모드</span>
-        </div>
-      </header>
 
-      <div class="content">
-        <section class="scroll-section hero-section" id="sec-dashboard">
+      <div class="content is-dashboard-feed" id="mainContent">
+
+        <!-- HOME -->
+        <section class="scroll-section hero-section is-active" id="sec-dashboard">
+
           <div class="banner-slider" id="bannerSlider">
             <div class="banner-track" id="bannerTrack">
+
               <div class="banner-slide">
                 <div class="hero-banner">
                   <div class="hero-content">
-                    <span class="hero-kicker">집벤저스 · 가격 하락</span>
-                    <h1>전고가 대비 하락폭과<br />거래 절벽을 먼저 봅니다.</h1>
-                    <p>좋은 말보다 불편한 숫자와 표본 부족 여부를 먼저 확인하세요.</p>
+                    <span class="hero-kicker">집을 구하는 첫 단계</span>
+
+                    <h1>
+                      집을 구하는 일,<br />
+                      숫자부터 제대로.
+                    </h1>
+
+                    <p>
+                      동네별 실거래부터 예산에 맞는 주거 선택지까지
+                      확인할 수 있습니다.
+                    </p>
+
                     <button type="button" class="btn btn-light-solid" data-target="sec-search">
-                      하락·거래 내역 보기
+                      실거래 살펴보기
                     </button>
                   </div>
-                  <img src="image/hero-banner.png" alt="실거래 가격 하락 분석" class="hero-img"
+
+                  <img src="image/hero-banner.png" alt="주거 지역과 실거래 정보" class="hero-img"
                     onerror="this.style.display='none'" />
+
                   <div class="hero-watermark" aria-hidden="true">L</div>
                 </div>
               </div>
@@ -74,15 +362,26 @@
               <div class="banner-slide">
                 <div class="hero-banner">
                   <div class="hero-content">
-                    <span class="hero-kicker">집벤저스 · 공매·유찰</span>
-                    <h1>유찰 이력과 최저가 변화를<br />놓치지 않고 체크합니다.</h1>
-                    <p>저렴해 보이는 매물 뒤에 숨은 위험 요소부터 먼저 짚어줍니다.</p>
-                    <button type="button" class="btn btn-light-solid" data-target="sec-public">
-                      온비드 공매 보기
+                    <span class="hero-kicker">내 조건에 맞는 주거 탐색</span>
+
+                    <h1>
+                      내 예산으로 가능한<br />
+                      동네를 찾아보세요.
+                    </h1>
+
+                    <p>
+                      지역과 계약 금액을 비교하고
+                      실제 거래 기록을 확인하세요.
+                    </p>
+
+                    <button type="button" class="btn btn-light-solid" data-target="sec-recommend">
+                      예산별 탐색하기
                     </button>
                   </div>
-                  <img src="image/hero-banner1.png" alt="공매 유찰 이력 확인" class="hero-img"
+
+                  <img src="image/hero-banner1.png" alt="예산별 주거 탐색" class="hero-img"
                     onerror="this.style.display='none'" />
+
                   <div class="hero-watermark" aria-hidden="true">L</div>
                 </div>
               </div>
@@ -90,122 +389,241 @@
               <div class="banner-slide">
                 <div class="hero-banner">
                   <div class="hero-content">
-                    <span class="hero-kicker">집벤저스 · 근거 투명성</span>
-                    <h1>데이터가 부족하면<br />부족하다고 말합니다.</h1>
-                    <p>확정할 수 없는 하락 원인이나 적은 거래 건수를 무리하게 단정하지 않습니다.</p>
+                    <span class="hero-kicker">확인 가능한 정보부터</span>
+
+                    <h1>
+                      확인된 정보와<br />
+                      확인되지 않은 정보를 구분합니다.
+                    </h1>
+
+                    <p>
+                      자료가 부족하면 부족하다고 안내합니다.
+                      확인할 수 있는 근거부터 제공합니다.
+                    </p>
+
                     <button type="button" class="btn btn-light-solid" data-target="sec-statistics">
-                      시장 통계 보기
+                      데이터 확인하기
                     </button>
                   </div>
-                  <img src="image/hero-banner2.png" alt=" 데이터 근거 및 한계 안내" class="hero-img"
+
+                  <img src="image/hero-banner2.png" alt="데이터 기반 주거 정보" class="hero-img"
                     onerror="this.style.display='none'" />
+
                   <div class="hero-watermark" aria-hidden="true">L</div>
                 </div>
               </div>
+
             </div>
 
             <button type="button" class="slider-btn prev" id="prevSlide" aria-label="이전 슬라이드">‹</button>
+
             <button type="button" class="slider-btn next" id="nextSlide" aria-label="다음 슬라이드">›</button>
           </div>
 
-          <div class="section-head">
-            <h2>주요 서비스</h2>
-            <p>서비스 메뉴를 선택하세요.</p>
+          <!-- 빠른 시작 -->
+          <div class="section-head home-intro">
+            <h2>어떤 주거 정보가 필요하신가요?</h2>
+            <p>현재 상황에 맞는 메뉴에서 필요한 정보를 찾아보세요.</p>
           </div>
 
-          <div class="quick-service-grid">
-            <button type="button" class="service-card" data-target="sec-search">
-              <span class="service-icon">⌕</span>
-              <strong>부동산 검색</strong>
-              <small>유형·지역·금액 검색</small>
+          <div class="situation-row" role="group" aria-label="주거 정보 빠른 시작">
+
+            <button type="button" class="situation-chip" data-target="sec-recommend">
+              💸 내 예산에 맞는 거래 찾기
             </button>
-            <button type="button" class="service-card" data-target="sec-recommend">
-              <span class="service-icon">✦</span>
-              <strong>AI 맞춤 추천</strong>
-              <small>조건별 점수 비교</small>
+
+            <button type="button" class="situation-chip" data-target="sec-search">
+              🏠 지역별 실거래 비교하기
             </button>
-            <button type="button" class="service-card" data-target="sec-public">
-              <span class="service-icon">▤</span>
-              <strong>온비드 공매</strong>
-              <small>공매 물건 탐색</small>
+
+            <button type="button" class="situation-chip" data-target="sec-housing">
+              🔑 청약·공공임대 정보 확인하기
             </button>
-            <button type="button" class="service-card" data-target="sec-statistics">
-              <span class="service-icon">▥</span>
-              <strong>시장 통계</strong>
-              <small>거래 정보 분석</small>
+
+            <button type="button" class="situation-chip" data-target="sec-ai">
+              💬 주거 관련 질문하기
             </button>
+
           </div>
 
-          <div class="notice-banner" id="dataNoticeBanner">
-            <strong>개발용 베타 안내</strong>
-            <p>현재 화면은 샘플 데이터로 작동합니다. `js/api.js`에 API 연동을 추가하면 실제 데이터가 반영됩니다.</p>
-          </div>
-        </section>
+          <!-- 주요 서비스 -->
+          <div class="service-section">
 
-        <section class="scroll-section dashboard-widgets" id="sec-statistics">
-          <div class="dashboard-two-col">
-            <div class="card chart-card">
-              <div class="card-header">
-                <div>
-                  <h3>지역 거래 동향</h3>
-                  <p>권역별 거래 건수 비교</p>
-                </div>
-                <span id="chartBadge" class="badge-sample">예시 데이터</span>
-              </div>
-              <div id="regionChart" class="bar-chart" aria-label="지역 거래 동향 막대그래프"></div>
-              <p id="chartFootnote" class="card-footnote">디자인 예시이며 실제 거래 통계가 아닙니다.</p>
+            <div class="section-head">
+              <h2>주요 서비스</h2>
+              <p>주거 탐색에 필요한 기능을 한곳에서 이용하세요.</p>
             </div>
 
-            <div class="card gps-card" id="sec-map">
-              <div class="card-header">
-                <div>
-                  <h3>내 주변 부동산</h3>
-                  <p>GPS 허용 후 주변 물건 탐색</p>
-                </div>
-                <span class="badge-gps">GPS</span>
+            <div class="quick-service-grid">
+
+              <button type="button" class="service-card" data-target="sec-search">
+                <span class="service-icon">⌕</span>
+                <strong>실거래 검색</strong>
+                <small>지역·계약월·금액별 거래 기록</small>
+              </button>
+
+              <button type="button" class="service-card" data-target="sec-recommend">
+                <span class="service-icon">✦</span>
+                <strong>예산별 탐색</strong>
+                <small>설정한 금액 범위의 실거래 확인</small>
+              </button>
+
+              <button type="button" class="service-card" data-target="sec-housing">
+                <span class="service-icon">⌂</span>
+                <strong>청약·공공임대</strong>
+                <small>공공 주거 정보 확인</small>
+              </button>
+
+              <button type="button" class="service-card" data-target="sec-statistics">
+                <span class="service-icon">▥</span>
+                <strong>시장 통계</strong>
+                <small>지역별 거래 현황 확인</small>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- 지도 -->
+          <div class="card gps-card dashboard-map-block" id="dashboardMapBlock">
+
+            <div class="card-header">
+              <div>
+                <h2>동네 지도 탐색</h2>
+                <p>
+                  현재 위치와 주변 장소를 확인할 수 있습니다.
+                  실거래 좌표는 제공되지 않아 거래 마커는 표시되지 않습니다.
+                </p>
               </div>
-              <div class="gps-box">
-                <div class="gps-icon">◎</div>
-                <div>
-                  <strong id="gpsTitle">현재 위치 기반 검색</strong>
-                  <p id="gpsStatus">위치 권한 연결 전 (기준 좌표 대기)</p>
+
+              <span class="badge-gps">GPS</span>
+            </div>
+
+            <div class="map-layout">
+
+              <div class="map-location-bar">
+
+                <div class="map-location-info">
+                  <span class="map-location-icon" aria-hidden="true">◎</span>
+
+                  <div class="gps-info">
+                    <strong id="gpsTitle">현재 위치 기반 검색</strong>
+                    <p id="gpsStatus">위치 권한 연결 전 (기준 좌표 대기)</p>
+                  </div>
                 </div>
-                <button type="button" class="btn btn-primary" id="gpsButton">현재 위치 확인</button>
+
+                <button type="button" class="btn btn-primary map-location-button" id="gpsButton" aria-label="현재 위치 찾기"
+                  title="현재 위치 찾기">
+
+                  <span aria-hidden="true">◎</span>
+                  현재 위치
+                </button>
+
+              </div>
+
+              <div class="map-main-panel">
+
+                <div id="kakaoMap" class="kakao-map" aria-label="카카오 지도"></div>
+
+                <div class="map-controls">
+
+                  <button type="button" class="btn btn-light" id="mapZoomInBtn">확대 +</button>
+
+                  <button type="button" class="btn btn-light" id="mapZoomOutBtn">축소 -</button>
+
+                  <button type="button" class="btn btn-light" id="mapRecenterBtn">기준 위치로</button>
+
+                  <span id="mapAddressLabel" class="map-coord-label">기준 위치 대기</span>
+
+                </div>
+
+                <form id="mapSearchForm" class="map-search-form">
+                  <input id="mapSearchInput" type="text" placeholder="주소나 장소 검색 (예: 부산 남구 대연동)" />
+
+                  <button type="submit" class="btn btn-primary">
+                    장소 검색
+                  </button>
+                </form>
+
+                <div id="mapSearchResults" class="map-search-results"></div>
+
+                <p id="mapMessage" class="map-message">
+                  현재 위치 버튼을 누르면 지도에서 내 위치를 확인할 수 있습니다.
+                </p>
+
               </div>
             </div>
           </div>
+
+          <!-- API 안내 -->
+          <div class="notice-banner" id="dataNoticeBanner" style="margin-top: 16px;">
+
+            <strong>데이터 연결 상태</strong>
+
+            <p>
+              서비스에서 제공하는 정보의 연결 상태를 확인하고 있습니다.
+              <span id="dataModeLabel">API 확인 중</span>
+            </p>
+
+          </div>
+
         </section>
 
-        <section class="scroll-section search-panel" id="sec-search">
+        <!-- 지도 메뉴 -->
+        <section class="scroll-section card" id="sec-map">
+
           <div class="card-header">
             <div>
-              <h2>부동산 검색</h2>
-              <p>지역, 유형, 거래 구분과 금액 범위로 물건을 찾아보세요.</p>
+              <h2>지도 탐색</h2>
+              <p class="section-description">
+                현재 위치와 주변 장소를 확인할 수 있습니다.
+              </p>
+            </div>
+
+            <button type="button" class="btn btn-primary" data-target="dashboardMapBlock">
+              지도 열기
+            </button>
+          </div>
+
+        </section>
+
+        <!-- 실거래 검색 -->
+        <section class="scroll-section search-panel" id="sec-search">
+
+          <div class="card-header">
+            <div>
+              <h2>실거래 검색</h2>
+              <p class="section-description">
+                지역과 계약월을 선택해 국토교통부 아파트 실거래 자료를 조회합니다.
+                현재 판매 중인 매물 정보와는 구분됩니다.
+              </p>
             </div>
           </div>
 
           <div class="search-grid">
+
             <div class="field">
-              <label for="regionSelect">지역</label>
-              <select id="regionSelect">
-                <option value="">전국</option>
-                <option value="부산광역시">부산광역시</option>
-                <option value="서울특별시">서울특별시</option>
-                <option value="대구광역시">대구광역시</option>
-                <option value="인천광역시">인천광역시</option>
-                <option value="경기도">경기도</option>
+              <label for="provinceSelect">시도</label>
+              <select id="provinceSelect">
+                <option value="">시도 선택</option>
               </select>
             </div>
 
             <div class="field">
-              <label for="propertyTypeSelect">부동산 유형</label>
+              <label for="regionSelect">시군구</label>
+              <select id="regionSelect" disabled>
+                <option value="">먼저 시도를 선택하세요</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="propertyTypeSelect">주택 유형</label>
               <select id="propertyTypeSelect">
                 <option value="전체">전체</option>
                 <option value="아파트">아파트</option>
-                <option value="빌라·연립">빌라·연립</option>
-                <option value="오피스텔">오피스텔</option>
-                <option value="상가·업무용">상가·업무용</option>
-                <option value="토지">토지</option>
+                <option value="빌라·연립" disabled>빌라·연립 (미지원)</option>
+                <option value="오피스텔" disabled>오피스텔 (미지원)</option>
+                <option value="상가·업무용" disabled>상가·업무용 (미지원)</option>
+                <option value="토지" disabled>토지 (미지원)</option>
               </select>
             </div>
 
@@ -214,96 +632,236 @@
               <select id="dealTypeSelect">
                 <option value="전체">전체</option>
                 <option value="매매">매매</option>
+                <option value="전월세">전월세</option>
                 <option value="전세">전세</option>
-                <option value="공매">공매</option>
+                <option value="월세">월세</option>
+                <option value="공매" disabled>공매 (미지원)</option>
               </select>
             </div>
 
             <div class="field">
-              <label for="keywordInput">검색어</label>
-              <input id="keywordInput" type="text" placeholder="단지명, 동네, 물건명" />
+              <label for="dealMonthInput">계약월</label>
+              <input id="dealMonthInput" type="month" />
             </div>
+
+            <div class="field">
+              <label for="keywordInput">검색어</label>
+              <input id="keywordInput" type="text" placeholder="단지명 또는 법정동" />
+            </div>
+
           </div>
 
           <div class="price-box">
+
             <div class="price-header">
-              <strong>희망 금액 범위 (만원)</strong>
+              <strong>매매가·보증금 범위 (만원)</strong>
+
               <div class="price-inputs">
                 <input id="minPriceInput" type="number" min="0" max="150000" step="1000" value="0" />
+
                 <span>~</span>
+
                 <input id="maxPriceInput" type="number" min="0" max="150000" step="1000" value="50000" />
               </div>
             </div>
 
             <div class="price-scroll-chips" role="region" aria-label="금액대 빠른 선택">
+
               <button type="button" class="price-chip" data-min="0" data-max="10000">1억 이하</button>
+
               <button type="button" class="price-chip" data-min="0" data-max="30000">3억 이하</button>
+
               <button type="button" class="price-chip active" data-min="0" data-max="50000">5억 이하</button>
+
               <button type="button" class="price-chip" data-min="30000" data-max="80000">3~8억</button>
+
               <button type="button" class="price-chip" data-min="0" data-max="150000">전체 금액</button>
+
             </div>
 
             <div class="range-grid">
+
               <div>
-                <label for="minPriceRange">최저 금액 슬라이더</label>
+                <label for="minPriceRange">최저 금액</label>
                 <input id="minPriceRange" type="range" min="0" max="150000" step="1000" value="0" />
               </div>
+
               <div>
-                <label for="maxPriceRange">최고 금액 슬라이더</label>
+                <label for="maxPriceRange">최고 금액</label>
                 <input id="maxPriceRange" type="range" min="0" max="150000" step="1000" value="50000" />
               </div>
+
             </div>
           </div>
 
           <div class="search-actions">
-            <button type="button" class="btn btn-light" id="resetBtn">초기화</button>
-            <button type="button" class="btn btn-primary" id="searchBtn">조건 검색하기</button>
+
+            <button type="button" class="btn btn-light" id="resetBtn">조건 초기화</button>
+
+            <button type="button" class="btn btn-primary" id="searchBtn">실거래 조회</button>
+
           </div>
+
+          <p id="searchStatus" role="status" aria-live="polite"></p>
 
           <div id="searchResultList" class="result-list"></div>
+
+          <div id="searchPagination" class="pagination-bar" aria-label="검색 결과 페이지"></div>
+
         </section>
 
+        <!-- 예산별 탐색 -->
         <section class="scroll-section card" id="sec-recommend">
+
           <div class="card-header">
             <div>
-              <h2>AI 맞춤 추천 (객관 점수 기준)</h2>
-              <p>예산 적합도·시세 대비 가격·입지 조건을 점수로 환산해 보여줍니다.</p>
+              <h2>예산별 실거래 탐색</h2>
+              <p class="section-description">
+                선택한 지역과 계약월의 거래 자료 중 설정한 예산에 해당하는 기록을 확인합니다.
+                가격이 낮다는 이유만으로 저평가 또는 추천 물건으로 판단하지 않습니다.
+              </p>
             </div>
-            <select id="ageGroupSelect" class="mini-select" aria-label="연령대 가중치 선택">
-              <option value="2030">20~30대 (가격·역세권 중시)</option>
-              <option value="4050">40~50대 (학군·연식·환금성 중시)</option>
-              <option value="60plus">60대 이상 (교통·생활편의 중시)</option>
-            </select>
           </div>
+
           <div id="recommendList" class="result-list"></div>
+
+          <div id="recommendPagination" class="pagination-bar" aria-label="예산별 탐색 페이지"></div>
+
         </section>
 
+        <!-- 상대가격 분석 -->
+        <section class="scroll-section card" id="sec-relative-price">
+
+          <div class="card-header">
+            <div>
+              <h2>실거래 상대가격 분석</h2>
+              <p class="section-description">
+                누적된 실거래 자료를 바탕으로 가격 편차를 살펴봅니다.
+                저평가·급매·현재 매물 또는 투자 가치를 의미하지 않습니다.
+              </p>
+            </div>
+          </div>
+
+          <p id="relativePriceStatus" role="status" aria-live="polite">
+            분석 가능한 거래 자료를 확인하고 있습니다.
+          </p>
+
+          <div id="relativePriceList" class="result-list"></div>
+
+          <div id="relativePricePagination" class="pagination-bar" aria-label="상대가격 분석 페이지"></div>
+
+        </section>
+
+        <!-- 청약·공공임대 -->
+        <section class="scroll-section card" id="sec-housing">
+
+          <div class="card-header">
+            <div>
+              <h2>청약·공공임대 정보</h2>
+              <p class="section-description">
+                내 집 마련과 주거비 부담을 줄이는 데 필요한 공공 주거 정보를 모아가는 공간입니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="status-panel">
+            <strong>공공임대·청약 공고 연동 준비 중</strong>
+
+            <p>
+              현재 관련 공고 API가 연결되지 않았습니다.
+              신청 가능 여부나 모집 일정을 임의로 안내하지 않습니다.
+              공식 공고를 기준으로 확인해 주세요.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- 온비드 -->
         <section class="scroll-section card" id="sec-public">
+
           <div class="card-header">
             <div>
-              <h2>온비드 공매 물건</h2>
-              <p>공공기관 공매 물건 목록입니다.</p>
+              <h2>온비드 공매</h2>
+              <p class="section-description">
+                공매 물건과 입찰 정보를 확인하기 위한 서비스 영역입니다.
+              </p>
             </div>
           </div>
+
+          <div class="status-panel">
+            <strong>온비드 API 미연동</strong>
+
+            <p>
+              현재 공매 물건 조회 기능은 연결되지 않았습니다.
+              실제 물건 정보가 제공되는 것처럼 표시하지 않습니다.
+            </p>
+          </div>
+
           <div id="publicList" class="result-list"></div>
+
         </section>
 
+        <!-- 관심 물건 -->
         <section class="scroll-section card" id="sec-favorites">
+
           <div class="card-header">
             <div>
-              <h2>관심 물건 (<span id="favCount">0</span>)</h2>
-              <p>저장한 물건은 브라우저에 보관되며 추후 DB와 연동됩니다.</p>
+              <h2>관심 물건
+                (<span id="favCount">0</span>)
+              </h2>
+
+              <p class="section-description">
+                관심 있는 거래 기록을 저장하고 다시 확인할 수 있습니다.
+              </p>
             </div>
           </div>
+
           <div id="favoriteList" class="result-list"></div>
+
+          <div id="favoritePagination" class="pagination-bar" aria-label="관심 물건 페이지"></div>
+
         </section>
 
+        <!-- 시장 통계 -->
+        <section class="scroll-section dashboard-widgets" id="sec-statistics">
+
+          <div class="dashboard-two-col">
+
+            <div class="card chart-card">
+
+              <div class="card-header">
+                <div>
+                  <h3>지역별 거래 현황</h3>
+                  <p class="section-description">
+                    조회한 계약월의 법정동별 거래 건수입니다.
+                    가격 추세를 나타내는 그래프는 아닙니다.
+                  </p>
+                </div>
+
+                <span id="chartBadge" class="badge-sample">조회 대기</span>
+              </div>
+
+              <div id="regionChart" class="bar-chart" aria-label="지역별 거래 현황 막대그래프"></div>
+
+              <p id="chartFootnote" class="card-footnote">
+                실거래 API 응답을 기다리고 있습니다.
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- AI -->
         <section class="scroll-section card" id="sec-ai">
+
           <div class="card-header">
             <div>
-              <h2>집벤저스 AI 상담</h2>
-              <p>
-                로컬 AI를 활용해 부동산 검색과 공매 관련 질문을 상담하세요.
+              <h2>AI 주거 상담</h2>
+              <p class="section-description">
+                주거와 부동산 관련 질문을 이해하기 쉽게 정리해 드립니다.
+                제공된 거래 자료가 있을 때만 해당 자료를 근거로 활용합니다.
               </p>
             </div>
 
@@ -311,43 +869,218 @@
           </div>
 
           <div class="ai-section-content">
+
             <p>
-              집벤저스 AI가 부동산 관련 궁금증을 도와드립니다.
+              AI 답변은 참고용이며, 실제 계약이나 법률 판단을 대신하지 않습니다.
             </p>
 
             <button type="button" class="btn btn-primary" id="aiSectionStartBtn">
-              AI 상담 시작하기
+              AI 상담 시작
             </button>
+
           </div>
+
         </section>
+
+        <!-- 커뮤니티 게시판 -->
+        <section class="scroll-section card" id="sec-board">
+
+          <div class="card-header">
+            <div>
+              <h2>커뮤니티 게시판</h2>
+              <p class="section-description">
+                집 구하기, 계약 경험, 동네 생활과 주거 고민을 나누는 공간입니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="community-placeholder">
+            <strong>커뮤니티 게시판 준비 중</strong>
+            <p>
+              게시글 작성, 댓글, 페이지 이동 기능을 순차적으로 연결할 예정입니다.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- 익명 라운지 앵커 -->
+
+        <!-- 익명 라운지 -->
+        <section class="scroll-section card" id="sec-chat">
+
+          <div class="card-header">
+            <div>
+              <h2>익명 라운지</h2>
+              <p class="section-description">
+                이름을 공개하지 않고 주거 고민과 일상의 이야기를 나누는 공간입니다.
+              </p>
+            </div>
+            <span class="badge-sample">ANONYMOUS</span>
+          </div>
+
+          <div class="status-panel">
+            <strong>실시간 익명 대화</strong>
+            <p>
+              접속자들과 자유롭게 대화할 수 있습니다.
+              개인정보나 정확한 거주지 정보는 공유하지 마세요.
+            </p>
+            <p>
+              채팅 참여는 화면 오른쪽 아래의 채팅 버튼을 이용해 주세요.
+            </p>
+          </div>
+
+        </section>
+
       </div>
     </main>
   </div>
 
+  <!-- =====================================
+       MOBILE BOTTOM NAVIGATION
+  ====================================== -->
   <nav class="bottom-nav" aria-label="모바일 하단 메뉴">
-    <button type="button" class="active" data-target="sec-dashboard"><b>⌂</b>홈</button>
-    <button type="button" class="nav-item" data-target="sec-search"><b>⌕</b>검색</button>
-    <button type="button" class="nav-item" data-target="sec-recommend"><b>✦</b>추천</button>
-    <button type="button" class="nav-item" data-target="sec-public"><b>▤</b>공매</button>
-    <button type="button" class="nav-item" data-target="sec-favorites"><b>♡</b>관심</button>
+
+    <button type="button" class="nav-item active" data-target="sec-dashboard">
+      <b>⌂</b>홈
+    </button>
+
+    <button type="button" class="nav-item" data-target="sec-search">
+      <b>⌕</b>탐색
+    </button>
+
+    <button type="button" class="nav-item" data-target="sec-board">
+      <b>▤</b>커뮤니티
+    </button>
+
+    <button type="button" class="nav-item" data-target="sec-favorites">
+      <b>♡</b>관심
+    </button>
+
+    <button type="button" class="nav-item" data-target="sec-ai">
+      <b>✦</b>AI
+    </button>
+
   </nav>
 
-  <div id="aiWidget" class="ai-widget is-open">
-    <div class="ai-widget-header">
-      <div>
-        <strong>AI 상담</strong>
-        <span>로컬 Ollama · qwen2.5:7b</span>
-      </div>
-      <button type="button" id="aiCloseBtn" aria-label="닫기">×</button>
-    </div>
+  <!-- =====================================
+       FLOATING QUICK ACTIONS
+  ====================================== -->
+  <div class="dock" aria-label="빠른 도구">
 
-    <div class="ai-widget-body">
-      <p>도움이 필요한 부분 편하게 문의해 주세요.</p>
-      <button type="button" id="aiStartBtn" class="ai-start-btn">상담 시작 &gt;</button>
-    </div>
+    <button type="button" class="dock-btn dock-chat" id="dockChat" aria-label="익명 채팅 열기" aria-pressed="false">
+      ▣<span>채팅</span>
+    </button>
+
+    <button type="button" class="dock-btn dock-ai" id="dockAi" aria-label="AI 상담 열기" aria-pressed="false">
+      ◷<span>AI</span>
+    </button>
+
   </div>
 
+  <!-- =====================================
+       AI WIDGET
+  ====================================== -->
+  <div id="aiWidget" class="ai-widget fw" data-size="normal">
+
+    <div class="ai-widget-header fw-head">
+
+      <div>
+        <strong>AI 주거 상담</strong>
+        <span>로컬 Ollama · qwen2.5:7b</span>
+      </div>
+
+      <div class="fw-ctrl">
+
+        <button type="button" data-fw="min" aria-label="최소화">–</button>
+
+        <button type="button" data-fw="size" aria-label="크게 또는 작게">⤢</button>
+
+        <button type="button" id="aiCloseBtn" aria-label="닫기">×</button>
+
+      </div>
+
+    </div>
+
+    <div class="ai-widget-body fw-body">
+
+      <p>주거와 부동산에 관한 궁금한 점을 질문해 보세요.</p>
+
+      <button type="button" id="aiStartBtn" class="ai-start-btn">
+        상담 시작 &gt;
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================
+       ANONYMOUS CHAT WIDGET
+  ====================================== -->
+  <div id="chatWidget" class="fw fw-chat" data-size="normal">
+
+    <div class="fw-head">
+
+      <div>
+        <strong>익명 라운지</strong>
+        <span id="chatPresence">0명 접속 중</span>
+      </div>
+
+      <div class="fw-ctrl">
+
+        <button type="button" data-fw="min" aria-label="최소화">–</button>
+
+        <button type="button" data-fw="size" aria-label="크게 또는 작게">⤢</button>
+
+        <button type="button" data-fw="close" aria-label="닫기">×</button>
+
+      </div>
+
+    </div>
+
+    <div class="fw-body chat-body">
+
+      <p class="chat-guidelines">
+        실명·전화번호·계좌번호·정확한 집 주소 등
+        개인정보를 공유하지 마세요.
+      </p>
+
+      <div class="chat-toolbar">
+
+        <span id="chatStatus" role="status" aria-live="polite">연결 전</span>
+
+        <button type="button" class="btn btn-primary" id="chatConnectBtn">
+          채팅 참여
+        </button>
+
+      </div>
+
+      <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+      <form id="chatForm" class="chat-form">
+
+        <label class="sr-only" for="chatInput">
+          채팅 메시지
+        </label>
+
+        <input id="chatInput" type="text" maxlength="500" placeholder="메시지를 입력하세요 (최대 500자)" autocomplete="off"
+          disabled />
+
+        <button type="submit" class="btn btn-primary" disabled>
+          보내기
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================
+       SCRIPTS
+  ====================================== -->
   <script type="module" src="js/app.js"></script>
+  <script src="js/components/widgets.js" defer></script>
+
 </body>
 
 </html>
