@@ -1,9 +1,3 @@
-﻿
-# 1. 기존 파일 백업
-Copy-Item .\backend\app\routers\chat.py .\backend\app\routers\chat.py.backup
-
-# 2. 새 코드 작성
-@'
 """
 집벤저스 익명 채팅 라우터
 WebSocket 연결, 메시지 저장 및 접속자 관리
@@ -114,4 +108,3 @@ async def anonymous_chat(websocket: WebSocket):
 
     finally:
         await chat_hub.disconnect(websocket)
-① 변경 파일 전체 등록
