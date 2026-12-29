@@ -208,6 +208,8 @@ export function initTransactionExplorer() {
   });
 
   function updateTransactions(items) {
+    console.count("[군집 거래] updateTransactions 호출");
+    console.log("[군집 거래] 전달 데이터:", Array.isArray(items) ? items.length : "배열 아님");
     transactions = Array.isArray(items)
       ? items.filter((item) =>
           item &&
@@ -224,12 +226,16 @@ export function initTransactionExplorer() {
       selectedTransaction = null;
     }
 
+    console.log("[군집 거래] 필터 통과 건수:", transactions.length);
+    console.log("[군집 거래] 첫 거래 필드:", items?.[0]);
     renderClusterStatus();
     renderList();
     renderDetail();
   }
 
-  updateTransactions([]);
 
   return { updateTransactions };
 }
+
+
+

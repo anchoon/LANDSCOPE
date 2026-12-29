@@ -338,8 +338,8 @@
                       주거 정보 둘러보기
                     </button>
                   </div>
-                  <img src="image/hero-banner.png" alt="주거 지역과 실거래 정보"
-                    class="hero-img" onerror="this.style.display='none'" />
+                  <img src="image/hero-banner1.png" alt="주거 지역과 실거래 정보" class="hero-img"
+                    onerror="this.style.display='none'" />
                   <div class="hero-watermark" aria-hidden="true">L</div>
                 </div>
               </div>
@@ -405,9 +405,7 @@
               </div>
             </div>
 
-            <button type="button"
-              class="btn btn-primary"
-              data-target="sec-chat">
+            <button type="button" class="btn btn-primary" data-target="sec-chat">
               라운지 참여하기
             </button>
 
@@ -417,32 +415,29 @@
           <div class="card gps-card dashboard-map-block" id="dashboardMapBlock">
 
             <div class="card-header">
-  <div>
-    <h2>지도·현재 위치</h2>
-  </div>
-  <span class="badge-gps">GPS</span>
-</div>
+              <div>
+                <h2>지도·현재 위치</h2>
+              </div>
+              <span class="badge-gps">GPS</span>
+            </div>
 
-<div class="map-layout">
-  <div class="map-status-row">
-    <div class="map-location-info">
-      <span class="map-location-icon" aria-hidden="true">◎</span>
-      <div class="gps-info">
-        <strong id="gpsTitle">기준 위치</strong>
-        <p id="gpsStatus">위치 권한 연결 전</p>
-      </div>
-    </div>
+            <div class="map-layout">
+              <div class="map-status-row">
+                <div class="map-location-info">
+                  <span class="map-location-icon" aria-hidden="true">◎</span>
+                  <div class="gps-info">
+                    <strong id="gpsTitle">기준 위치</strong>
+                    <p id="gpsStatus">위치 권한 연결 전</p>
+                  </div>
+                </div>
 
-    <button type="button"
-      class="btn btn-primary map-location-button"
-      id="gpsButton"
-      aria-label="현재 위치 찾기"
-      title="현재 위치 찾기">
-      <span aria-hidden="true">◎</span>
-      현재 위치
-    </button>
-  </div>
-<div class="map-main-panel">
+                <button type="button" class="btn btn-primary map-location-button" id="gpsButton" aria-label="현재 위치 찾기"
+                  title="현재 위치 찾기">
+                  <span aria-hidden="true">◎</span>
+                  현재 위치
+                </button>
+              </div>
+              <div class="map-main-panel">
 
                 <div id="kakaoMap" class="kakao-map" aria-label="카카오 지도"></div>
 
@@ -874,31 +869,18 @@
           </div>
 
           <div class="community-tabs" role="tablist" aria-label="커뮤니티 메뉴">
-            <button type="button"
-              class="community-tab active"
-              id="communityBoardTab"
-              role="tab"
-              aria-selected="true"
-              aria-controls="communityBoardPanel"
-              data-community-tab="board">
+            <button type="button" class="community-tab active" id="communityBoardTab" role="tab" aria-selected="true"
+              aria-controls="communityBoardPanel" data-community-tab="board">
               게시판
             </button>
 
-            <button type="button"
-              class="community-tab"
-              id="communityChatTab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="communityChatPanel"
-              data-community-tab="chat">
+            <button type="button" class="community-tab" id="communityChatTab" role="tab" aria-selected="false"
+              aria-controls="communityChatPanel" data-community-tab="chat">
               실시간 익명 대화
             </button>
           </div>
 
-          <div class="community-panel"
-            id="communityBoardPanel"
-            role="tabpanel"
-            aria-labelledby="communityBoardTab"
+          <div class="community-panel" id="communityBoardPanel" role="tabpanel" aria-labelledby="communityBoardTab"
             data-community-panel="board">
 
             <div class="community-panel-heading">
@@ -923,11 +905,7 @@
             </div>
 
             <div class="board-search">
-              <input
-                type="search"
-                id="boardSearchInput"
-                placeholder="게시글 제목이나 내용을 검색하세요."
-                aria-label="게시글 검색">
+              <input type="search" id="boardSearchInput" placeholder="게시글 제목이나 내용을 검색하세요." aria-label="게시글 검색">
             </div>
 
             <div class="board-list" id="boardPostList">
@@ -958,24 +936,13 @@
 
                 <div class="board-form-field">
                   <label for="boardPostTitle">제목</label>
-                  <input
-                    type="text"
-                    id="boardPostTitle"
-                    name="title"
-                    maxlength="80"
-                    placeholder="제목을 입력하세요."
-                    required>
+                  <input type="text" id="boardPostTitle" name="title" maxlength="80" placeholder="제목을 입력하세요." required>
                 </div>
 
                 <div class="board-form-field">
                   <label for="boardPostContent">내용</label>
-                  <textarea
-                    id="boardPostContent"
-                    name="content"
-                    rows="8"
-                    maxlength="3000"
-                    placeholder="나누고 싶은 이야기를 작성하세요."
-                    required></textarea>
+                  <textarea id="boardPostContent" name="content" rows="8" maxlength="3000"
+                    placeholder="나누고 싶은 이야기를 작성하세요." required></textarea>
                   <span class="board-form-help">최대 3,000자까지 작성할 수 있습니다.</span>
                 </div>
 
@@ -996,12 +963,8 @@
 
           </div>
 
-          <div class="community-panel"
-            id="communityChatPanel"
-            role="tabpanel"
-            aria-labelledby="communityChatTab"
-            data-community-panel="chat"
-            hidden>
+          <div class="community-panel" id="communityChatPanel" role="tabpanel" aria-labelledby="communityChatTab"
+            data-community-panel="chat" hidden>
 
             <div class="community-panel-heading">
               <div>
@@ -1017,9 +980,7 @@
                 접속자들과 실시간으로 대화할 수 있습니다.
                 실명, 전화번호, 계좌번호, 정확한 집 주소 등 개인정보는 공유하지 마세요.
               </p>
-              <button type="button"
-                class="btn btn-primary"
-                id="communityChatOpenBtn">
+              <button type="button" class="btn btn-primary" id="communityChatOpenBtn">
                 실시간 채팅 열기
               </button>
             </div>
@@ -1067,7 +1028,7 @@
       ▣<span>채팅</span>
     </button>
 
-    
+
 
   </div>
 
@@ -1178,19 +1139,3 @@
 </body>
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

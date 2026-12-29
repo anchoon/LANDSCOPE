@@ -1,21 +1,15 @@
-
 import urllib.parse
 import xml.etree.ElementTree as ET
 import httpx
-
 
 # 국토교통부 API 기본 주소
 MOLIT_API_BASE = "https://apis.data.go.kr/1613000"
 
 # 아파트 매매 API
-APT_TRADE_URL = (
-    f"{MOLIT_API_BASE}/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade"
-)
+APT_TRADE_URL = f"{MOLIT_API_BASE}/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade"
 
 # 아파트 전월세 API
-APT_RENT_URL = (
-    f"{MOLIT_API_BASE}/RTMSDataSvcAptRent/getRTMSDataSvcAptRent"
-)
+APT_RENT_URL = f"{MOLIT_API_BASE}/RTMSDataSvcAptRent/getRTMSDataSvcAptRent"
 
 
 # 숫자 변환 함수
@@ -41,23 +35,15 @@ def _parse_xml_response(xml_text: str) -> tuple[list[dict], int]:
     result_msg = root.findtext(".//header/resultMsg", default="")
 
     if result_code not in ("00", "000"):
-        raise RuntimeError(
-            f"국토교통부 API 오류: {result_code} / {result_msg}"
-        )
+        raise RuntimeError(f"국토교통부 API 오류: {result_code} / {result_msg}")
 
     items = []
 
     for item in root.findall(".//items/item"):
-        row = {
-            child.tag: (child.text.strip() if child.text else "")
-            for child in item
-        }
+        row = {child.tag: (child.text.strip() if child.text else "") for child in item}
         items.append(row)
 
-    total_count = _parse_int(
-        root.findtext(".//body/totalCount"),
-        len(items)
-    )
+    total_count = _parse_int(root.findtext(".//body/totalCount"), len(items))
 
     return items, total_count
 
@@ -102,23 +88,13 @@ def _check_response(response):
 
 # 국토교통부 API 공통 요청 함수
 async def _fetch_molit(
-    url: str,
-    lawd_cd: str,
-    deal_ym: str,
-    service_key: str
+    url: str, lawd_cd: str, deal_ym: str, service_key: str
 ) -> list[dict]:
 
     if not service_key:
-        raise RuntimeError(
-            "공공데이터포털 서비스키가 설정되지 않았습니다."
-        )
+        raise RuntimeError("공공데이터포털 서비스키가 설정되지 않았습니다.")
 
-    first_page_url = _build_molit_url(
-        url,
-        lawd_cd,
-        deal_ym,
-        service_key
-    )
+    first_page_url = _build_molit_url(url, lawd_cd, deal_ym, service_key)
 
     async with httpx.AsyncClient(timeout=20.0) as client:
 
@@ -128,7 +104,7 @@ async def _fetch_molit(
         # HTTP 오류 상세 내용 확인
         _check_response(response)
 
-        items, total_count = _parse_xml_response(response.text)
+        items, total_count = _parse_xml_response(response.content.decode("utf-8"))
 
         # 전체 페이지 수 계산
         page_count = (total_count + 999) // 1000
@@ -136,20 +112,14 @@ async def _fetch_molit(
         # 두 번째 페이지부터 추가 요청
         for page_no in range(2, page_count + 1):
 
-            page_url = _build_molit_url(
-                url,
-                lawd_cd,
-                deal_ym,
-                service_key,
-                page_no
-            )
+            page_url = _build_molit_url(url, lawd_cd, deal_ym, service_key, page_no)
 
             response = await client.get(page_url)
 
             # 추가 페이지도 오류 확인
             _check_response(response)
 
-            page_items, _ = _parse_xml_response(response.text)
+            page_items, _ = _parse_xml_response(response.content.decode("utf-8"))
 
             items.extend(page_items)
 
@@ -157,18 +127,9 @@ async def _fetch_molit(
 
 
 # 아파트 매매 데이터 조회
-async def fetch_apt_trade(
-    lawd_cd: str,
-    deal_ym: str,
-    service_key: str
-) -> list[dict]:
+async def fetch_apt_trade(lawd_cd: str, deal_ym: str, service_key: str) -> list[dict]:
 
-    rows = await _fetch_molit(
-        APT_TRADE_URL,
-        lawd_cd,
-        deal_ym,
-        service_key
-    )
+    rows = await _fetch_molit(APT_TRADE_URL, lawd_cd, deal_ym, service_key)
 
     results = []
 
@@ -219,18 +180,9 @@ async def fetch_apt_trade(
 
 
 # 아파트 전월세 데이터 조회
-async def fetch_apt_rent(
-    lawd_cd: str,
-    deal_ym: str,
-    service_key: str
-) -> list[dict]:
+async def fetch_apt_rent(lawd_cd: str, deal_ym: str, service_key: str) -> list[dict]:
 
-    rows = await _fetch_molit(
-        APT_RENT_URL,
-        lawd_cd,
-        deal_ym,
-        service_key
-    )
+    rows = await _fetch_molit(APT_RENT_URL, lawd_cd, deal_ym, service_key)
 
     results = []
 

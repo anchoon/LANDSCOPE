@@ -522,15 +522,6 @@ export function initSearchAndRecommend(
       () => { }
     );
 
-    const pubEl = document.getElementById("publicList");
-    if (pubEl) {
-      pubEl.innerHTML = `
-        <div class="empty-box">
-          온비드 공매 API는 아직 연결되지 않았습니다.
-        </div>
-      `;
-    }
-
     const favCountEl = document.getElementById("favCount");
     if (favCountEl) favCountEl.textContent = "0";
 

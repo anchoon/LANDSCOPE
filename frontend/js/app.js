@@ -32,6 +32,26 @@ let userCoords = null;
 let mapControls = null;
 let relativePriceAnalysis = null;
 
+// 최신 데이터 요청 구분 번호
+let dataRequestId = 0;
+
+// 거래 탐색기는 실제 데이터가 준비된 뒤 초기화
+let transactionExplorer = null;
+
+// =========================================================
+// 거래 탐색기 안전 초기화 및 갱신
+// =========================================================
+
+function updateTransactionExplorer(items) {
+  if (!transactionExplorer) {
+    transactionExplorer = initTransactionExplorer();
+  }
+
+  transactionExplorer.updateTransactions(
+    Array.isArray(items) ? items : []
+  );
+}
+
 // =========================================================
 // 실매물 검증
 // =========================================================
@@ -97,11 +117,11 @@ function formatAuctionDate(value) {
   const text = String(value ?? "");
 
   if (/^\d{12}$/.test(text)) {
-    return `${text.slice(0, 4)}.${text.slice(4, 6)}.${text.slice(6, 8)} ${text.slice(8, 10)}:${text.slice(10, 12)}`;
+    return `${text.slice(0, 4)}.${text.slice(4, 6)}.${text.slice(6, 8)} ${text.slice(8, 10)}:${text.slice(10, 12)} `;
   }
 
   if (/^\d{8}$/.test(text)) {
-    return `${text.slice(0, 4)}.${text.slice(4, 6)}.${text.slice(6, 8)}`;
+    return `${text.slice(0, 4)}.${text.slice(4, 6)}.${text.slice(6, 8)} `;
   }
 
   return text || "정보 없음";
@@ -122,71 +142,71 @@ function renderPublicAuctions(data) {
 
   if (status) {
     status.innerHTML = `
-      <strong>한국자산관리공사 온비드 공매 공고</strong>
-      <p>
-        전체 조회 결과 ${totalCount.toLocaleString("ko-KR")}건 중
-        현재 ${items.length}건을 표시하고 있습니다.
-        공고 목록이며 개별 물건의 현재 입찰 가능 여부와는 다를 수 있습니다.
-      </p>
-    `;
+  <strong> 한국자산관리공사 온비드 공매 공고</strong >
+    <p>
+      전체 조회 결과 ${totalCount.toLocaleString("ko-KR")}건 중
+      현재 ${items.length}건을 표시하고 있습니다.
+      공고 목록이며 개별 물건의 현재 입찰 가능 여부와는 다를 수 있습니다.
+    </p>
+`;
   }
 
   if (items.length === 0) {
     list.innerHTML = `
-      <div class="empty-box">
-        조회 기간에 해당하는 공매 공고가 없습니다.
+  <div class="empty-box" >
+    조회 기간에 해당하는 공매 공고가 없습니다.
       </div>
-    `;
+  `;
     return;
   }
 
   list.innerHTML = items.map((item) => `
-    <article class="result-card">
-      <div class="result-card-content">
+  <article class="result-card" >
+    <div class="result-card-content">
 
-        <div class="result-meta">
-          ${escapeAuctionHTML(item.prptDivNm || "재산 구분 미확인")}
-          ·
-          ${escapeAuctionHTML(item.dspsMthodNm || "처분 방식 미확인")}
-        </div>
-
-        <h3>
-          ${escapeAuctionHTML(item.onbidPbancNm || "공고명 미확인")}
-        </h3>
-
-        <p>
-          공고기관:
-          ${escapeAuctionHTML(item.orgNm || "기관 정보 없음")}
-        </p>
-
-        <p>
-          공고번호:
-          ${escapeAuctionHTML(item.pbancMngNo || "번호 없음")}
-        </p>
-
-        <p>
-          입찰 방식:
-          ${escapeAuctionHTML(item.bidDivNm || "정보 없음")}
-        </p>
-
-        <p>
-          공고일:
-          ${escapeAuctionHTML(formatAuctionDate(item.pbancYmd))}
-        </p>
-
-        <p>
-          입찰 기간:
-          ${escapeAuctionHTML(formatAuctionDate(item.cltrBidBgngDt))}
-          ~
-          ${escapeAuctionHTML(formatAuctionDate(item.cltrBidEndDt))}
-        </p>
-
-        <p>
-          개찰 일시:
-          ${escapeAuctionHTML(formatAuctionDate(item.cltrOpbdDt))}
-        </p>
-
+      <div class="result-meta">
+        ${escapeAuctionHTML(item.prptDivNm || "재산 구분 미확인")}
+        ·
+        ${escapeAuctionHTML(item.dspsMthodNm || "처분 방식 미확인")}
       </div>
+
+      <h3>
+        ${escapeAuctionHTML(item.onbidPbancNm || "공고명 미확인")}
+      </h3>
+
+      <p>
+        공고기관:
+        ${escapeAuctionHTML(item.orgNm || "기관 정보 없음")}
+      </p>
+
+      <p>
+        공고번호:
+        ${escapeAuctionHTML(item.pbancMngNo || "번호 없음")}
+      </p>
+
+      <p>
+        입찰 방식:
+        ${escapeAuctionHTML(item.bidDivNm || "정보 없음")}
+      </p>
+
+      <p>
+        공고일:
+        ${escapeAuctionHTML(formatAuctionDate(item.pbancYmd))}
+      </p>
+
+      <p>
+        입찰 기간:
+        ${escapeAuctionHTML(formatAuctionDate(item.cltrBidBgngDt))}
+        ~
+        ${escapeAuctionHTML(formatAuctionDate(item.cltrBidEndDt))}
+      </p>
+
+      <p>
+        개찰 일시:
+        ${escapeAuctionHTML(formatAuctionDate(item.cltrOpbdDt))}
+      </p>
+
+    </div>
     </article>
   `).join("");
 }
@@ -201,17 +221,17 @@ async function loadPublicAuctions() {
 
   if (list) {
     list.innerHTML = `
-      <div class="empty-box">
-        온비드 공매 공고를 불러오는 중입니다...
+  <div class="empty-box" >
+    온비드 공매 공고를 불러오는 중입니다...
       </div>
-    `;
+  `;
   }
 
   if (status) {
     status.innerHTML = `
-      <strong>온비드 공매 데이터 조회 중</strong>
-      <p>한국자산관리공사 공공데이터를 확인하고 있습니다.</p>
-    `;
+  <strong> 온비드 공매 데이터 조회 중</strong >
+    <p>한국자산관리공사 공공데이터를 확인하고 있습니다.</p>
+`;
   }
 
   try {
@@ -242,18 +262,18 @@ async function loadPublicAuctions() {
 
     if (status) {
       status.innerHTML = `
-        <strong>온비드 공매 데이터 조회 실패</strong>
-        <p>${escapeAuctionHTML(error.message)}</p>
-      `;
+  <strong> 온비드 공매 조회 실패</strong >
+    <p>${escapeAuctionHTML(error.message)}</p>
+`;
     }
 
     if (list) {
       list.innerHTML = `
-        <div class="empty-box">
-          온비드 공고를 불러오지 못했습니다.
+  <div class="empty-box" >
+    온비드 공고를 불러오지 못했습니다.
           잠시 후 다시 시도해 주세요.
         </div>
-      `;
+  `;
     }
   }
 }
@@ -273,13 +293,11 @@ initAnonymousChat();
 initCommunity();
 initBannerSlider({ intervalMs: 4000 });
 
-const transactionExplorer = initTransactionExplorer();
-
 // =========================================================
 // 검색 및 목록 초기화
 // =========================================================
 
-let renderAllLists = () => {};
+let renderAllLists = () => { };
 
 renderAllLists = initSearchAndRecommend(
   () => transactionsData,
@@ -288,33 +306,50 @@ renderAllLists = initSearchAndRecommend(
   () => relativePriceAnalysis,
 
   async (params) => {
+    // 새 검색 요청 번호 발급
+    const requestId = ++dataRequestId;
+
     const [txResult, listingResult] = await Promise.all([
       fetchProperties(params),
       fetchLiveListings(params),
     ]);
 
+    // 더 최신 요청이 시작되었다면 이전 결과 무시
+    if (requestId !== dataRequestId) {
+      console.log("[진단] 오래된 검색 결과 무시");
+      return txResult;
+    }
+
     transactionsData = Array.isArray(txResult.items)
       ? txResult.items
       : [];
 
-    liveListingsData = listingResult.items;
+    liveListingsData = Array.isArray(listingResult.items)
+      ? listingResult.items
+      : [];
+
     relativePriceAnalysis = txResult.relativePriceAnalysis;
 
     applyDataModeUI(
-      txResult.isLive,
+      Boolean(txResult.isLive),
       txResult.error,
       txResult.warnings
     );
 
     renderRegionChart(
       getRegionTrend(transactionsData),
-      txResult.isLive
+      Boolean(txResult.isLive)
     );
 
     renderAllLists();
 
-    transactionExplorer.updateTransactions(transactionsData);
+    console.log("[검색] 군집 전달:", transactionsData.length);
+
+    // 거래 탐색기는 데이터 준비 후 초기화
+    updateTransactionExplorer(transactionsData);
+
     mapControls?.updateProperties(liveListingsData);
+    mapControls?.updateTransactions(transactionsData);
 
     return txResult;
   }
@@ -350,7 +385,7 @@ initLocation((coords) => {
 
       if (status) {
         status.textContent =
-          `좌표 확인됨 · 주소 조회 실패: ${error.message}`;
+          `좌표 확인됨 · 주소 조회 실패: ${error.message} `;
       }
     });
 });
@@ -395,54 +430,95 @@ function getRegionTrend(items) {
 // =========================================================
 
 async function bootstrap() {
+  // 최초 로딩 요청 번호 발급
+  const requestId = ++dataRequestId;
+
+  console.log("[진단] bootstrap 시작");
+
   const mapPromise = initKakaoMap();
 
+  const healthPromise = fetchHealth();
+
+  const propertiesPromise = fetchProperties();
+
+  const listingsPromise = fetchLiveListings();
+
   const [health, propRes, listingRes] = await Promise.all([
-    fetchHealth(),
-    fetchProperties(),
-    fetchLiveListings()
+    healthPromise,
+    propertiesPromise,
+    listingsPromise
   ]);
 
-  transactionsData = Array.isArray(propRes.items)
-    ? propRes.items
-    : [];
+  console.log("[진단] 최초 API 응답 완료");
+  console.log("[진단] 거래 데이터:", propRes?.items?.length);
+  console.log("[진단] 상태 API:", health?.status);
+  console.log("[진단] 실매물 데이터:", listingRes?.items?.length);
 
-  liveListingsData = listingRes.items;
-  relativePriceAnalysis = propRes.relativePriceAnalysis;
+  // 최초 로딩 이후 더 최신 검색이 시작되지 않았을 때만 반영
+  if (requestId === dataRequestId) {
+    transactionsData = Array.isArray(propRes?.items)
+      ? propRes.items
+      : [];
 
-  applyDataModeUI(
-    Boolean(propRes.isLive),
-    propRes.error,
-    propRes.warnings
-  );
+    liveListingsData = Array.isArray(listingRes?.items)
+      ? listingRes.items
+      : [];
 
-  renderRegionChart(
-    getRegionTrend(transactionsData),
-    Boolean(propRes.isLive)
-  );
+    relativePriceAnalysis = propRes?.relativePriceAnalysis ?? null;
 
-  renderAllLists();
+    applyDataModeUI(
+      Boolean(propRes?.isLive),
+      propRes?.error || "",
+      propRes?.warnings || []
+    );
 
-  transactionExplorer.updateTransactions(transactionsData);
+    renderRegionChart(
+      getRegionTrend(transactionsData),
+      Boolean(propRes?.isLive)
+    );
+
+    renderAllLists();
+
+    // 데이터가 준비된 다음 거래 탐색기를 초기화하고 한 번에 반영
+    updateTransactionExplorer(transactionsData);
+
+    // 연결 상태도 최신 요청일 때만 갱신
+    const apiStatus = document.getElementById("apiStatus");
+
+    if (apiStatus) {
+      apiStatus.textContent = health?.status === "ok"
+        ? "백엔드 연결됨"
+        : "백엔드 연결 실패";
+    }
+
+    console.log(
+      "[부트스트랩] 화면 반영 완료:",
+      transactionsData.length
+    );
+
+  } else {
+    console.log("[진단] 오래된 최초 로딩 결과 무시");
+  }
 
   // 온비드 공매 조회는 독립적으로 처리
   loadPublicAuctions();
 
-  const apiStatus = document.getElementById("apiStatus");
-
-  if (apiStatus) {
-    apiStatus.textContent = health?.status === "ok"
-      ? "백엔드 연결됨"
-      : "백엔드 연결 실패";
-  }
-
+  // 지도 초기화는 데이터 요청 순번과 독립적으로 진행
   mapControls = await mapPromise;
 
+  // 최신 전역 데이터만 지도에 전달
   mapControls?.updateProperties(liveListingsData);
+  mapControls?.updateTransactions(transactionsData);
 
   if (userCoords) {
     mapControls?.updateUserLocation(userCoords);
   }
 }
 
+// =========================================================
+// 앱 시작
+// =========================================================
+
 bootstrap();
+```
+

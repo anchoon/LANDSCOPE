@@ -150,7 +150,7 @@
   align-items: stretch;
 }
 
-.dashboard-two-col > .card {
+.dashboard-two-col>.card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -414,7 +414,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: -14px;
+  margin-top: 16px;
 }
 
 #sec-dashboard .situation-chip {
@@ -568,9 +568,9 @@
   }
 
   #sec-dashboard .situation-row {
-    gap: 7px;
-    margin-top: -10px;
-  }
+  gap: 7px;
+  margin-top: 12px;
+}
 
   #sec-dashboard .situation-chip {
     min-height: 38px;
@@ -647,7 +647,7 @@
   font-size: 12px;
 }
 
-.home-community-card > button {
+.home-community-card>button {
   flex: 0 0 auto;
   white-space: nowrap;
 }
@@ -660,7 +660,7 @@
     padding: 18px;
   }
 
-  .home-community-card > button {
+  .home-community-card>button {
     width: 100%;
   }
 
@@ -668,4 +668,3 @@
     align-items: flex-start;
   }
 }
-

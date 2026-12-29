@@ -12,11 +12,16 @@ let mapInstance = null;
 let userMarker = null;
 let propertyMarkers = [];
 let searchMarkers = [];
+// 실거래 군집 표시용
+let transactionClusterer = null;
+let transactionGeocodeCache = new Map();
 let infoWindow = null;
 let sdkPromise = null;
 let controlsBound = false;
 let currentCoords = { ...DEFAULT_COORDS };
-
+let transactionRadius = 1000; // 실거래 검색 반경: 1km
+let latestTransactions = [];
+let hasReferenceLocation = false; // 실제 GPS 또는 사용자가 지정한 기준 위치 여부
 function escapeMapHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, (char) => ({
         "&": "&amp;",
@@ -93,7 +98,7 @@ function loadScriptTag(appKey) {
         const script = document.createElement("script");
         script.dataset.kakaoMapSdk = "true";
         script.async = true;
-        script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(appKey)}&autoload=false`;
+        script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(appKey)}&autoload=false&libraries=services,clusterer`;
         script.onload = onReady;
         script.onerror = onError;
         document.head.appendChild(script);
@@ -147,6 +152,8 @@ function placeUserMarker(lat, lng, { pan = true, level = null, syncInputs = true
     if (!isValidCoords(nextLat, nextLng)) return;
 
     currentCoords = { lat: nextLat, lng: nextLng };
+    hasReferenceLocation = true;
+
     syncCoordReadout();
     if (syncInputs) {
         syncCoordInputs(nextLat, nextLng);
@@ -179,6 +186,9 @@ function placeUserMarker(lat, lng, { pan = true, level = null, syncInputs = true
             currentCoords = { lat: pos.getLat(), lng: pos.getLng() };
             syncCoordReadout();
             syncCoordInputs();
+            if (latestTransactions.length > 0) {
+                updateTransactions(latestTransactions);
+            }
             setMapMessage(
                 `기준 위치가 이동되었습니다 (${currentCoords.lat.toFixed(4)}, ${currentCoords.lng.toFixed(4)}).`
             );
@@ -187,6 +197,31 @@ function placeUserMarker(lat, lng, { pan = true, level = null, syncInputs = true
         userMarker.setPosition(position);
         userMarker.setMap(mapInstance);
     }
+
+    if (latestTransactions.length > 0) {
+        updateTransactions(latestTransactions);
+    }
+}
+
+// GPS 기준 위치와 실거래 위치 사이의 거리 계산 (미터)
+function calculateDistance(lat1, lng1, lat2, lng2) {
+    const EARTH_RADIUS = 6371000;
+
+    const toRadians = (degrees) => degrees * Math.PI / 180;
+
+    const dLat = toRadians(lat2 - lat1);
+    const dLng = toRadians(lng2 - lng1);
+
+    const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRadians(lat1)) *
+        Math.cos(toRadians(lat2)) *
+        Math.sin(dLng / 2) ** 2;
+
+    return EARTH_RADIUS * 2 * Math.atan2(
+        Math.sqrt(a),
+        Math.sqrt(1 - a)
+    );
 }
 
 function adjustZoom(delta) {
@@ -329,6 +364,7 @@ export async function initKakaoMap() {
     const api = {
         updateUserLocation,
         updateProperties,
+        updateTransactions,
         searchPlaces,
         adjustZoom
     };
@@ -342,6 +378,7 @@ export async function initKakaoMap() {
         await loadKakaoSDK();
 
         const maps = window.kakao.maps;
+
         const center = new maps.LatLng(currentCoords.lat, currentCoords.lng);
 
         if (!mapInstance) {
@@ -388,6 +425,7 @@ function updateProperties(properties) {
     clearPropertyMarkers();
 
     const maps = window.kakao.maps;
+
     properties.forEach((item) => {
         const lat = Number(item.lat);
         const lng = Number(item.lng);
@@ -416,4 +454,201 @@ function updateProperties(properties) {
 
         propertyMarkers.push(marker);
     });
+}
+// 실거래 주소를 카카오 좌표로 변환
+function geocodeTransactionAddress(address, geocoder, maps) {
+    if (!address) return Promise.resolve(null);
+
+    if (transactionGeocodeCache.has(address)) {
+        return transactionGeocodeCache.get(address);
+    }
+
+    const promise = new Promise((resolve) => {
+        geocoder.addressSearch(address, (result, status) => {
+            if (
+                status === maps.services.Status.OK &&
+                result.length > 0
+            ) {
+                resolve({
+                    lat: Number(result[0].y),
+                    lng: Number(result[0].x)
+                });
+            } else {
+                resolve(null);
+            }
+        });
+    });
+
+    transactionGeocodeCache.set(address, promise);
+    return promise;
+}
+
+
+// 실거래 데이터를 지도에 군집으로 표시
+async function updateTransactions(transactions) {
+    if (
+        !mapInstance ||
+        !Array.isArray(transactions) ||
+        !window.kakao?.maps?.services ||
+        !window.kakao?.maps?.MarkerClusterer
+    ) {
+        return;
+    }
+
+    const maps = window.kakao.maps;
+    latestTransactions = transactions;
+
+    const geocoder = new maps.services.Geocoder();
+
+    infoWindow?.close();
+
+    if (!transactionClusterer) {
+        transactionClusterer = new maps.MarkerClusterer({
+            map: mapInstance,
+            averageCenter: true,
+            minLevel: 5,
+            disableClickZoom: false
+        });
+    }
+
+    transactionClusterer.clear();
+
+    // 같은 주소의 거래는 하나의 위치로 묶습니다.
+    const addressGroups = new Map();
+
+    transactions.forEach((item) => {
+        if (
+            item.isCurrentListing === true ||
+            item.dataType !== "actual_transaction"
+        ) {
+            return;
+        }
+
+        const original = item.original || {};
+
+        const roadName = item.roadAddress || original.roadnm || "";
+        const dong = item.dong || original.umdNm || "";
+        const jibun = item.jibun || original.jibun || "";
+
+        let address = "";
+
+        if (roadName) {
+            address = roadName.startsWith("부산광역시")
+                ? roadName
+                : `부산광역시 해운대구 ${roadName}`;
+        } else if (dong && jibun) {
+            address = `부산광역시 해운대구 ${dong} ${jibun}`;
+        }
+
+        if (!address) return;
+
+        if (!addressGroups.has(address)) {
+            addressGroups.set(address, []);
+        }
+
+        addressGroups.get(address).push(item);
+    });
+
+    const markers = [];
+    let successCount = 0;
+
+    for (const [address, items] of addressGroups) {
+        const coords = await geocodeTransactionAddress(
+            address,
+            geocoder,
+            maps
+        );
+
+        if (!coords || !isValidCoords(coords.lat, coords.lng)) {
+            continue;
+        }
+
+        // 기준 위치가 지정된 경우에만 반경 검색 적용
+        if (hasReferenceLocation) {
+            const distance = calculateDistance(
+                currentCoords.lat,
+                currentCoords.lng,
+                coords.lat,
+                coords.lng
+            );
+
+            if (distance > transactionRadius) {
+                continue;
+            }
+        }
+
+        const position = new maps.LatLng(coords.lat, coords.lng);
+
+        const marker = new maps.Marker({
+            position,
+            title: items[0].name || "실거래 단지"
+        });
+
+        markers.push(marker);
+        successCount++;
+
+        maps.event.addListener(marker, "click", () => {
+            const transactionHTML = items
+                .slice(0, 8)
+                .map((item) => {
+                    const price = Number(
+                        item.priceMan ?? item.depositMan
+                    );
+
+                    const priceText = Number.isFinite(price)
+                        ? `${price.toLocaleString("ko-KR")}만원`
+                        : "가격 확인 불가";
+
+                    const monthly = Number(item.monthlyRentMan) || 0;
+
+                    return `
+                        <div style="border-top:1px solid #eee;padding:7px 0;">
+                            <strong>${escapeMapHTML(item.dealDate || "")}</strong>
+                            <div>
+                                ${escapeMapHTML(item.dealType || "")}
+                                · ${priceText}
+                                ${monthly > 0
+                            ? ` / 월 ${monthly.toLocaleString("ko-KR")}만원`
+                            : ""}
+                            </div>
+                            <div>
+                                ${escapeMapHTML(item.area || "")}㎡
+                                · ${escapeMapHTML(item.floor || "")}층
+                            </div>
+                        </div>
+                    `;
+                })
+                .join("");
+
+            infoWindow?.setContent(`
+                <div style="padding:12px;width:230px;max-height:280px;overflow-y:auto;font-size:12px;line-height:1.6;">
+                    <strong style="font-size:14px;">
+                        ${escapeMapHTML(items[0].name || "단지명 미확인")}
+                    </strong>
+                    <div>${escapeMapHTML(address)}</div>
+                    <div style="margin-top:5px;color:#059669;">
+                        실거래 기록 ${items.length}건
+                    </div>
+                    ${transactionHTML}
+                    ${items.length > 8
+                    ? `<div>외 ${items.length - 8}건</div>`
+                    : ""}
+                    <div style="margin-top:7px;color:#888;">
+                        국토교통부 실거래 기록 · 현재 매물 아님
+                    </div>
+                </div>
+            `);
+
+            infoWindow?.open(mapInstance, marker);
+        });
+    }
+
+    transactionClusterer.addMarkers(markers);
+
+    setMapMessage(
+        `기준 위치 반경 ${transactionRadius / 1000}km 내 실거래 위치 ${successCount}개 / 전체 거래 기록 ${transactions.length}건`
+    );
+
+    console.log("[실거래 군집] 주소 그룹:", addressGroups.size);
+    console.log("[실거래 군집] 좌표 변환 성공:", successCount);
 }
