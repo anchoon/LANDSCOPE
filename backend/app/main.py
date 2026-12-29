@@ -1,5 +1,6 @@
-from app.routers.system import router as system_router
+﻿from app.routers.system import router as system_router
 from app.routers.chat import router as chat_router
+from app.routers.public_auction import router as public_auction_router
 import json
 import csv
 import logging
@@ -64,6 +65,7 @@ app = FastAPI(
 )
 app.include_router(system_router)
 app.include_router(chat_router)
+app.include_router(public_auction_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -741,3 +743,4 @@ if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
+

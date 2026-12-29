@@ -156,3 +156,457 @@
     width: 100%;
   }
 }
+
+/* =========================================
+   집벤저스 지도 GPS 간결 배치
+   ========================================= */
+
+.gps-card .map-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 4px 0 14px;
+}
+
+.gps-card .map-status-row .map-location-info {
+  min-width: 0;
+}
+
+.gps-card .map-status-row .gps-info strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gps-card .map-status-row .gps-info p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gps-card .map-status-row .map-location-button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .gps-card .map-status-row {
+    gap: 8px;
+  }
+
+  .gps-card .map-status-row .map-location-button {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   집벤저스 지도 GPS 간결 배치
+   ========================================= */
+
+.gps-card .map-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 4px 0 14px;
+}
+
+.gps-card .map-status-row .map-location-info {
+  min-width: 0;
+}
+
+.gps-card .map-status-row .gps-info strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gps-card .map-status-row .gps-info p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gps-card .map-status-row .map-location-button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .gps-card .map-status-row {
+    gap: 8px;
+  }
+
+  .gps-card .map-status-row .map-location-button {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   지도 군집 · 거래 목록 · 상세 패널
+   ========================================= */
+
+.map-data-workspace {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.map-workspace-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.map-workspace-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--navy-soft);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.map-workspace-heading h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.map-workspace-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.map-data-status {
+  flex-shrink: 0;
+  padding: 6px 9px;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.map-workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.map-workspace-card {
+  min-width: 0;
+  padding: 15px;
+  background: #FCFDFB;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.map-workspace-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.map-step {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  background: var(--primary-soft);
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.map-workspace-card-heading h4 {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.map-workspace-card-heading p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.map-workspace-empty {
+  display: flex;
+  min-height: 155px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 8px;
+  text-align: center;
+}
+
+.map-empty-icon {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  color: var(--navy-soft);
+  background: var(--primary-soft);
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.map-workspace-empty strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.map-workspace-empty p {
+  max-width: 220px;
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.map-favorite-button {
+  width: 100%;
+  min-height: 36px;
+  color: var(--muted);
+  background: #F3F5F3;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.map-workspace-notice {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  color: var(--muted);
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .map-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-workspace-empty {
+    min-height: 115px;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-data-workspace {
+    margin-top: 14px;
+    padding: 13px;
+  }
+
+  .map-workspace-heading {
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .map-workspace-heading h3 {
+    font-size: 15px;
+  }
+
+  .map-workspace-card {
+    padding: 12px;
+  }
+}
+
+/* =========================================
+   실제 실거래 탐색 패널
+   ========================================= */
+
+.map-explorer-status {
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.map-explorer-status-icon {
+  margin-bottom: 10px;
+  color: var(--primary);
+  font-size: 27px;
+}
+
+.map-explorer-status > strong {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.map-explorer-status > p {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.map-explorer-count {
+  margin-top: 12px;
+  padding: 9px;
+  color: var(--navy);
+  background: var(--primary-soft);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.map-explorer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.map-explorer-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-explorer-item:hover,
+.map-explorer-item.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.map-explorer-item-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.map-explorer-item-main strong {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-explorer-item-main span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.map-explorer-item-price {
+  flex-shrink: 0;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.map-explorer-empty {
+  padding: 22px 8px;
+  text-align: center;
+}
+
+.map-explorer-empty strong {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.map-explorer-empty p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.map-explorer-detail-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.map-explorer-detail-title strong {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.map-explorer-detail-title span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.map-explorer-detail-grid {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.map-explorer-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.map-explorer-detail-row span {
+  color: var(--muted);
+}
+
+.map-explorer-detail-row strong {
+  color: var(--text);
+  text-align: right;
+}
+
+.map-explorer-data-note {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.map-favorite-active {
+  color: var(--navy);
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  cursor: pointer;
+  opacity: 1;
+}
+
+.map-explorer-back {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  cursor: pointer;
+}

@@ -1,4 +1,4 @@
-/* 익명 채팅 본문 */
+﻿/* 익명 채팅 본문 */
 .chat-guidelines {
   margin: 12px 0;
   padding: 12px 14px;
@@ -107,7 +107,7 @@
   padding: 10px 14px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #1b2d4a;
+  background: #176B57;
   color: #ffffff;
   font-weight: 600;
   cursor: grab;
@@ -117,8 +117,8 @@
 }
 
 .dock-btn[aria-pressed="true"] {
-  background: #e2b354;
-  color: #101b2d;
+  background: #F8DE54;
+  color: #263238;
   border-color: #e2b354;
 }
 
@@ -168,7 +168,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 14px;
-  background: #1b2d4a;
+  background: #176B57;
   cursor: grab;
   user-select: none;
   touch-action: none;
@@ -256,7 +256,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 14px;
-  background: #101b2d;
+  background: var(--navy);
   color: #ffffff;
   flex-shrink: 0;
 }
@@ -315,7 +315,7 @@
   padding: 10px 12px;
   border: none;
   border-radius: 10px;
-  background: #2563eb;
+  background: var(--navy);
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -353,7 +353,7 @@
 
 .ai-msg--user {
   align-self: flex-end;
-  background: #2563eb;
+  background: var(--navy);
   color: #ffffff;
 }
 
@@ -380,7 +380,7 @@
   background: #ffffff;
   color: #0f172a;
   -webkit-text-fill-color: #0f172a;
-  caret-color: #2563eb;
+  caret-color: var(--primary);
   opacity: 1;
 }
 
@@ -395,7 +395,7 @@
   padding: 8px 12px;
   border: none;
   border-radius: 8px;
-  background: #101b2d;
+  background: var(--navy);
   color: #ffffff;
   font-size: 13px;
   cursor: pointer;
@@ -425,3 +425,5 @@
     flex-shrink: 0;
   }
 }
+
+

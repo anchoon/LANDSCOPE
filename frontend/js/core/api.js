@@ -139,3 +139,22 @@ export async function askAI(prompt, context = {}) {
         body: JSON.stringify({ prompt, ...context }),
     });
 }
+// 온비드 공매 공고 조회
+export async function fetchPublicAuctions({
+    startDate,
+    endDate,
+    pageNo = 1,
+    numOfRows = 20,
+} = {}) {
+    const params = new URLSearchParams({
+        opbd_dt_start: startDate,
+        opbd_dt_end: endDate,
+        page_no: String(pageNo),
+        num_of_rows: String(numOfRows),
+    });
+
+    return requestAPI(
+        `/api/public-auctions?${params.toString()}`,
+        { cache: "no-store" }
+    );
+}

@@ -1,4 +1,4 @@
-/* 한 페이지 스크롤 모드 기준 섹션 노출 */
+﻿/* 한 페이지 스크롤 모드 기준 섹션 노출 */
 .scroll-section {
   display: block;
 }
@@ -23,7 +23,7 @@
 .hero-banner {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(120deg, #16283b 0%, #1d3a52 100%);
+  background: linear-gradient(120deg, #176B57 0%, #18AD85 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
   padding: 40px 36px;
@@ -42,7 +42,7 @@
 .hero-kicker {
   font-size: 11px;
   letter-spacing: 1px;
-  color: #93c5fd;
+  color: #F8DE54;
   font-weight: 700;
 }
 
@@ -54,7 +54,7 @@
 
 .hero-banner p {
   font-size: 14px;
-  color: #dbeafe;
+  color: #EAF8F3;
   margin-bottom: 20px;
 }
 
@@ -90,7 +90,7 @@
   height: 36px;
   border: none;
   border-radius: 50%;
-  background: rgba(16, 27, 45, 0.55);
+  background: rgba(23, 107, 87, 0.78);
   color: #ffffff;
   font-size: 20px;
   line-height: 1;
@@ -232,7 +232,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  background: #fcfdff;
+  background: #ffffff;
 }
 
 .item-title {
@@ -295,3 +295,377 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 스마트폰 및 소형 갤럭시 대응 */
+@media (max-width: 600px) {
+  .hero-banner {
+    min-height: 220px;
+    padding: 28px 22px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-banner h1 {
+    font-size: 22px;
+    line-height: 1.35;
+  }
+
+  .hero-banner p {
+    font-size: 13px;
+  }
+
+  .hero-img {
+    width: 65%;
+    opacity: 0.55;
+  }
+
+  .hero-watermark {
+    right: 14px;
+    font-size: 110px;
+  }
+
+  .slider-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .item-row {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   집벤저스 홈 화면 개편 스타일
+   ========================================= */
+
+#sec-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* 단일 메인 히어로 */
+#sec-dashboard .banner-slider {
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+
+#sec-dashboard .banner-track {
+  transform: none !important;
+  width: 100%;
+}
+
+#sec-dashboard .banner-slide {
+  width: 100%;
+  flex: 0 0 100%;
+}
+
+#sec-dashboard .hero-banner {
+  min-height: 260px;
+  padding: 38px 36px;
+  border-radius: var(--radius-lg);
+}
+
+#sec-dashboard .hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+#sec-dashboard .hero-banner h1 {
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+#sec-dashboard .hero-banner p {
+  max-width: 460px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+#sec-dashboard .hero-banner .btn {
+  margin-top: 10px;
+}
+
+/* 빠른 이동 */
+#sec-dashboard .home-intro {
+  margin: 0;
+}
+
+#sec-dashboard .home-intro h2,
+#sec-dashboard .service-section .section-head h2 {
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+#sec-dashboard .home-intro p,
+#sec-dashboard .service-section .section-head p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#sec-dashboard .situation-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: -14px;
+}
+
+#sec-dashboard .situation-chip {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+#sec-dashboard .situation-chip:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-2px);
+}
+
+/* 오늘의 주거 정보 */
+#sec-dashboard .service-section {
+  width: 100%;
+}
+
+#sec-dashboard .service-section .section-head {
+  margin-bottom: 14px;
+}
+
+#sec-dashboard .quick-service-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#sec-dashboard .service-card {
+  min-width: 0;
+  min-height: 142px;
+  padding: 20px 16px;
+  align-items: flex-start;
+  text-align: left;
+  border-radius: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#sec-dashboard .service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(25, 75, 60, 0.08);
+}
+
+#sec-dashboard .service-card strong {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+#sec-dashboard .service-card small {
+  margin-top: 5px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+#sec-dashboard .service-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: var(--primary-soft);
+  color: var(--navy);
+  font-size: 19px;
+}
+
+/* 지도와 데이터 안내 */
+#sec-dashboard .gps-card {
+  width: 100%;
+  margin-top: 0;
+}
+
+#sec-dashboard #dataNoticeBanner {
+  margin-top: -14px !important;
+}
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+  #sec-dashboard .quick-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #sec-dashboard .hero-banner {
+    min-height: 240px;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  #sec-dashboard {
+    gap: 21px;
+  }
+
+  #sec-dashboard .hero-banner {
+    min-height: 225px;
+    padding: 27px 22px;
+  }
+
+  #sec-dashboard .hero-banner h1 {
+    font-size: 24px;
+  }
+
+  #sec-dashboard .hero-banner p {
+    max-width: 88%;
+    font-size: 13px;
+  }
+
+  #sec-dashboard .home-intro h2,
+  #sec-dashboard .service-section .section-head h2 {
+    font-size: 18px;
+  }
+
+  #sec-dashboard .quick-service-grid {
+    gap: 10px;
+  }
+
+  #sec-dashboard .service-card {
+    min-height: 132px;
+    padding: 15px 13px;
+  }
+}
+
+/* 작은 모바일 */
+@media (max-width: 480px) {
+  #sec-dashboard {
+    gap: 18px;
+  }
+
+  #sec-dashboard .hero-banner {
+    min-height: 215px;
+    padding: 23px 18px;
+  }
+
+  #sec-dashboard .hero-banner h1 {
+    font-size: 21px;
+  }
+
+  #sec-dashboard .hero-banner p {
+    max-width: 95%;
+    font-size: 12px;
+  }
+
+  #sec-dashboard .situation-row {
+    gap: 7px;
+    margin-top: -10px;
+  }
+
+  #sec-dashboard .situation-chip {
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  #sec-dashboard .quick-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #sec-dashboard .service-card {
+    min-height: 126px;
+    padding: 13px 11px;
+  }
+
+  #sec-dashboard .service-card strong {
+    font-size: 13px;
+  }
+
+  #sec-dashboard .service-card small {
+    font-size: 11px;
+  }
+}
+
+/* 홈 화면 익명 라운지 */
+.home-community-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 20px 0;
+  padding: 22px 24px;
+  background: #f0faf7;
+  border: 1px solid #cfe9df;
+  border-radius: 16px;
+}
+
+.home-community-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.home-community-icon {
+  display: flex;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #d8f1e8;
+  color: #167653;
+  font-size: 24px;
+}
+
+.home-community-info h2 {
+  margin: 0 0 6px;
+  color: #263b35;
+  font-size: 17px;
+}
+
+.home-community-info p {
+  margin: 0 0 5px;
+  color: #405b52;
+  font-size: 14px;
+}
+
+.home-community-info small {
+  color: #71857d;
+  font-size: 12px;
+}
+
+.home-community-card > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .home-community-card {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .home-community-card > button {
+    width: 100%;
+  }
+
+  .home-community-info {
+    align-items: flex-start;
+  }
+}
+
