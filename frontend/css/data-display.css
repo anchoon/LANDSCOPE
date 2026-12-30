@@ -1,0 +1,207 @@
+﻿/* =========================================
+   공매 물건 카드 디자인
+========================================= */
+
+#sec-public .auction-card {
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #E4E9E6;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(38, 50, 56, 0.035);
+}
+
+#sec-public .auction-card .result-card-content {
+  min-width: 0;
+  padding: 19px;
+}
+
+#sec-public .auction-card-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+#sec-public .auction-category,
+#sec-public .auction-method {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#sec-public .auction-category {
+  color: #176B57;
+  background: #E8F6F1;
+}
+
+#sec-public .auction-method {
+  color: #68746F;
+  background: #F2F4F2;
+}
+
+#sec-public .auction-title {
+  margin: 0 0 17px;
+  color: #263238;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#sec-public .auction-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  border-top: 1px solid #E8ECE9;
+}
+
+#sec-public .auction-info-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 2px;
+  border-bottom: 1px solid #EDF0EE;
+}
+
+#sec-public .auction-info-item > span {
+  color: #74817C;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#sec-public .auction-info-item > strong {
+  color: #263238;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#sec-public .auction-period {
+  grid-column: 1 / -1;
+}
+
+#sec-public .auction-period-separator {
+  padding: 0 5px;
+  color: #18AD85;
+}
+
+/* =========================================
+   지도 거래 패널 레이아웃 안정화
+========================================= */
+
+#mapClusterPanel,
+#mapClusterPanel * {
+  box-sizing: border-box;
+}
+
+#mapClusterPanel {
+  min-width: 0;
+  width: 100%;
+}
+
+#mapClusterPanel .map-workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+  width: 100%;
+}
+
+#mapClusterPanel .map-workspace-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#mapClusterPanel .map-workspace-card-heading {
+  min-width: 0;
+}
+
+#mapClusterPanel .map-workspace-card-heading > div {
+  min-width: 0;
+}
+
+#mapClusterPanel .map-workspace-card-heading h4,
+#mapClusterPanel .map-workspace-card-heading p {
+  overflow-wrap: anywhere;
+}
+
+#mapClusterPanel .map-explorer-status,
+#mapClusterPanel .map-explorer-list,
+#mapClusterPanel .map-explorer-detail {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#mapClusterPanel .map-explorer-list {
+  max-height: 390px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#mapClusterPanel .map-explorer-detail {
+  max-height: 460px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#mapClusterPanel .map-explorer-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+#mapClusterPanel .map-explorer-detail-row span {
+  flex: 0 0 auto;
+}
+
+#mapClusterPanel .map-explorer-detail-row strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#mapClusterPanel button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  #mapClusterPanel .map-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #mapClusterPanel .map-workspace-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  #sec-public .auction-card .result-card-content {
+    padding: 15px;
+  }
+
+  #sec-public .auction-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #sec-public .auction-period {
+    grid-column: auto;
+  }
+}

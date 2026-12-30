@@ -18,6 +18,7 @@ export function initNavigation() {
   }
 
   function scrollToSection(targetId, behavior = "smooth") {
+    if (targetId === "sec-map") targetId = "dashboardMapBlock";
     if (targetId === "sec-chat") {
       if (document.getElementById("aiWidget")?.classList.contains("is-open")) {
         document.getElementById("aiCloseBtn")?.click();

@@ -1,0 +1,359 @@
+﻿/* =========================================
+   집괌 - 아파트 실거래 조회 리디자인
+   적용 범위: #sec-search 내부만
+========================================= */
+
+#sec-search {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+  background: #FAF7F0;
+  border: 1px solid #E4E9E6;
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(38, 50, 56, 0.045);
+  color: #263238;
+}
+
+#sec-search .search-page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+#sec-search .home-section-eyebrow,
+#sec-search .search-step {
+  display: inline-block;
+  color: #21866D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+#sec-search .search-page-heading h2 {
+  margin: 8px 0 9px;
+  color: #263238;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -1.1px;
+}
+
+#sec-search .section-description {
+  max-width: 680px;
+  margin: 0;
+  color: #74817C;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+#sec-search .search-data-type {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid #CDE8DD;
+  border-radius: 30px;
+  background: #E8F6F1;
+  color: #176B57;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#sec-search .search-filter-panel {
+  padding: 24px;
+  border: 1px solid #E4E9E6;
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 18px rgba(38, 50, 56, 0.035);
+}
+
+#sec-search .search-filter-heading,
+#sec-search .search-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+#sec-search .search-filter-heading h3,
+#sec-search .search-results-heading h3 {
+  margin: 6px 0;
+  color: #263238;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+#sec-search .search-filter-heading p,
+#sec-search .search-results-heading p {
+  margin: 0;
+  color: #89938F;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#sec-search .search-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+#sec-search .search-grid .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+#sec-search .search-grid label,
+#sec-search .range-grid label {
+  color: #4D5B56;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#sec-search .search-grid input,
+#sec-search .search-grid select,
+#sec-search .price-inputs input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #E1E8E4;
+  border-radius: 9px;
+  outline: none;
+  background: #FCFDFC;
+  color: #263238;
+  font-size: 13px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#sec-search .search-grid input:focus,
+#sec-search .search-grid select:focus,
+#sec-search .price-inputs input:focus {
+  border-color: #18AD85;
+  box-shadow: 0 0 0 3px rgba(24, 173, 133, 0.10);
+}
+
+#sec-search .search-grid input:disabled,
+#sec-search .search-grid select:disabled {
+  background: #F3F5F3;
+  color: #A3ACA7;
+  cursor: not-allowed;
+}
+
+#sec-search .price-box {
+  margin-top: 23px;
+  padding: 19px;
+  border: 1px solid #E6ECE8;
+  border-radius: 13px;
+  background: #F8FAF8;
+}
+
+#sec-search .price-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+#sec-search .price-header strong {
+  display: block;
+  margin-top: 6px;
+  color: #34433D;
+  font-size: 14px;
+}
+
+#sec-search .price-header p {
+  margin: 5px 0 0;
+  color: #929D97;
+  font-size: 11px;
+}
+
+#sec-search .price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(310px, 48%);
+}
+
+#sec-search .price-inputs input {
+  height: 38px;
+  background: #FFFFFF;
+  text-align: right;
+}
+
+#sec-search .price-inputs span {
+  color: #89938F;
+}
+
+#sec-search .price-scroll-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 17px 0;
+}
+
+#sec-search .price-chip {
+  padding: 8px 13px;
+  border: 1px solid #DFE8E2;
+  border-radius: 30px;
+  background: #FFFFFF;
+  color: #66746D;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+#sec-search .price-chip:hover,
+#sec-search .price-chip.active {
+  border-color: #21866D;
+  background: #E8F6F1;
+  color: #176B57;
+}
+
+#sec-search .range-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+#sec-search .range-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#sec-search .range-grid input[type="range"] {
+  width: 100%;
+  accent-color: #18AD85;
+  cursor: pointer;
+}
+
+#sec-search .search-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+#sec-search .search-actions button {
+  min-height: 43px;
+  padding: 0 19px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+#sec-search .search-actions button:hover {
+  transform: translateY(-1px);
+}
+
+#sec-search .search-actions .btn-light {
+  border: 1px solid #DDE5E0;
+  background: #FFFFFF;
+  color: #53625B;
+}
+
+#sec-search .search-actions .btn-primary {
+  border: 1px solid #176B57;
+  background: #176B57;
+  color: #FFFFFF;
+}
+
+#sec-search .search-actions .btn-primary:hover {
+  background: #21866D;
+}
+
+#sec-search .search-results-section {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #E4E9E6;
+  border-radius: 17px;
+  background: #FFFFFF;
+}
+
+#sec-search #searchStatus {
+  margin: 0 0 14px;
+  color: #74817C;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#sec-search #searchResultList {
+  min-width: 0;
+}
+
+#sec-search #searchPagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  #sec-search .search-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #sec-search {
+    gap: 17px;
+    padding: 16px;
+    border-radius: 15px;
+  }
+
+  #sec-search .search-page-heading {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #sec-search .search-filter-panel,
+  #sec-search .search-results-section {
+    padding: 16px;
+  }
+
+  #sec-search .search-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  #sec-search .price-box {
+    padding: 14px;
+  }
+
+  #sec-search .price-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #sec-search .price-inputs {
+    width: 100%;
+  }
+
+  #sec-search .price-scroll-chips {
+    gap: 7px;
+  }
+
+  #sec-search .price-chip {
+    padding: 8px 10px;
+  }
+
+  #sec-search .range-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #sec-search .search-actions {
+    flex-direction: column-reverse;
+  }
+
+  #sec-search .search-actions button {
+    width: 100%;
+  }
+}

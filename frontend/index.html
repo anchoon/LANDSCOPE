@@ -4,13 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#101b2d" />
+  <meta name="theme-color" content="#F7F7F2" />
   <meta name="mobile-web-app-capable" content="yes" />
 
   <meta name="description" content="집괌 - 실거래 데이터와 주거 정보, 예산별 탐색과 커뮤니티를 한곳에서 확인하는 주거생활 플랫폼" />
-
   <title>집괌 | 주거생활 탐색 플랫폼</title>
-
   <link rel="stylesheet" href="css/reset.css" />
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/layout.css" />
@@ -99,9 +97,9 @@
     }
 
     .pagination-bar button.active {
-      background: var(--primary, #2563eb);
+      background: var(--primary, #20A783);
       color: #ffffff;
-      border-color: var(--primary, #2563eb);
+      border-color: var(--primary, #20A783);
     }
 
     .home-intro {
@@ -244,6 +242,10 @@
       }
     }
   </style>
+    <link rel="stylesheet" href="./css/home-redesign.css">
+  <link rel="stylesheet" href="./css/map-page.css">
+  <link rel="stylesheet" href="css/search-redesign.css" />
+  <link rel="stylesheet" href="./css/data-display.css" />
 </head>
 
 <body>
@@ -292,7 +294,7 @@
       </button>
 
       <button type="button" class="nav-item" data-target="sec-public">
-        ▤ 공매 물건 탐색
+        ▤ 공매 물건 탐색 <span class="construction-badge">공사중</span>
       </button>
 
       <div class="nav-title">MY SPACE · 내 공간</div>
@@ -324,104 +326,61 @@
         <!-- HOME -->
         <section class="scroll-section hero-section is-active" id="sec-dashboard">
 
-          <div class="banner-slider" id="bannerSlider">
-            <div class="banner-track" id="bannerTrack">
-              <div class="banner-slide">
-                <div class="hero-banner">
-                  <div class="hero-content">
-                    <span class="hero-kicker">내 생활에 맞는 주거 정보를 찾는 곳</span>
-                    <h1>살 곳을 찾는 과정,<br />조금 더 똑똑하게.</h1>
-                    <p>
-                      지역별 실거래 기록부터 예산별 탐색, 청약과 공공임대 정보까지 한곳에서 살펴보세요.
-                    </p>
-                    <button type="button" class="btn btn-light-solid" data-target="sec-search">
-                      주거 정보 둘러보기
-                    </button>
-                  </div>
-                  <img src="image/hero-banner1.png" alt="주거 지역과 실거래 정보" class="hero-img"
-                    onerror="this.style.display='none'" />
-                  <div class="hero-watermark" aria-hidden="true">L</div>
-                </div>
-              </div>
+          <!-- 홈 화면 제목 -->
+          <header class="home-intro">
+            <div>
+              <span class="home-eyebrow">HOUSING LIFE PLATFORM</span>
+              <h1>나에게 맞는 주거 정보를 찾아보세요.</h1>
+              <p>실거래 기록부터 주거 공고와 동네 이야기까지.</p>
             </div>
+          </header>
+
+          <!-- 주요 주거 정보 -->
+          <div class="home-overview-grid">
+
+            <article class="home-overview-card">
+              <span class="home-overview-label">REAL TRANSACTION</span>
+              <h2>실거래 데이터</h2>
+              <p>지역과 계약월을 기준으로 실제 거래 기록을 확인합니다.</p>
+              <button type="button" data-target="sec-search">
+                거래 기록 살펴보기 →
+              </button>
+            </article>
+
+            <article class="home-overview-card">
+              <span class="home-overview-label">HOUSING INFORMATION</span>
+              <h2>청약·공공임대</h2>
+              <p>공공 주거 정보와 모집 공고를 확인합니다.</p>
+              <button type="button" data-target="sec-housing">
+                주거 공고 확인하기 →
+              </button>
+            </article>
+
+            <article class="home-overview-card home-overview-community">
+              <span class="home-overview-label">NEIGHBORHOOD COMMUNITY</span>
+              <h2>동네 익명 라운지</h2>
+              <p>집 구하기와 동네 생활에 관한 이야기를 나눠보세요.</p>
+              <button type="button" data-target="sec-chat">
+                라운지 참여하기 →
+              </button>
+            </article>
+
           </div>
 
-          <div class="section-head home-intro">
-            <h2>지금 필요한 주거 정보는?</h2>
-            <p>궁금한 주제를 선택하면 관련 정보로 이동합니다.</p>
-          </div>
-
-          <div class="situation-row" role="group" aria-label="주거 정보 바로가기">
-            <button type="button" class="situation-chip" data-target="sec-search">
-              지역별 실거래 검색
-            </button>
-            <button type="button" class="situation-chip" data-target="sec-housing">
-              청약·공공임대 확인
-            </button>
-          </div>
-
-          <div class="service-section">
-            <div class="section-head">
-              <h2>주거 정보 둘러보기</h2>
-              <p>실거래 기록과 공공 주거 정보를 목적에 맞게 찾아보세요.</p>
-            </div>
-
-            <div class="quick-service-grid">
-              <button type="button" class="service-card" data-target="sec-search">
-                <span class="service-icon">⌕</span>
-                <strong>지역별 실거래</strong>
-                <small>지역·거래월·금액별 실제 거래 기록</small>
-              </button>
-
-              <button type="button" class="service-card" data-target="sec-recommend">
-                <span class="service-icon">₩</span>
-                <strong>내 예산으로 탐색</strong>
-                <small>설정한 금액 범위의 거래 기록 확인</small>
-              </button>
-
-              <button type="button" class="service-card" data-target="sec-housing">
-                <span class="service-icon">⌂</span>
-                <strong>청약·공공임대</strong>
-                <small>모집 공고와 신청 조건 확인</small>
-              </button>
-
-              <button type="button" class="service-card" data-target="sec-public">
-                <span class="service-icon">✦</span>
-                <strong>공매 물건 탐색</strong>
-                <small>온비드 공매 공고와 입찰 정보</small>
-              </button>
-            </div>
-          </div>
-
-          <!-- 홈 화면 익명 라운지 -->
-          <section class="home-community-card" aria-label="익명 라운지">
-
-            <div class="home-community-info">
-              <span class="home-community-icon" aria-hidden="true">☷</span>
-              <div>
-                <h2>익명 라운지</h2>
-                <p>집 구하기부터 동네 생활까지, 익명으로 이야기를 나눠보세요.</p>
-                <small>접속자와 실시간으로 대화할 수 있습니다.</small>
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-primary" data-target="sec-chat">
-              라운지 참여하기
-            </button>
-
-          </section>
-
-          <!-- 지도 -->
+          <!-- 지도 및 현재 위치 -->
           <div class="card gps-card dashboard-map-block" id="dashboardMapBlock">
 
             <div class="card-header">
               <div>
+                <span class="home-section-eyebrow">LOCATION EXPLORER</span>
                 <h2>지도·현재 위치</h2>
+                <p>관심 지역을 검색하고 위치를 확인하세요.</p>
               </div>
               <span class="badge-gps">GPS</span>
             </div>
 
             <div class="map-layout">
+
               <div class="map-status-row">
                 <div class="map-location-info">
                   <span class="map-location-icon" aria-hidden="true">◎</span>
@@ -431,30 +390,44 @@
                   </div>
                 </div>
 
-                <button type="button" class="btn btn-primary map-location-button" id="gpsButton" aria-label="현재 위치 찾기"
+                <button
+                  type="button"
+                  class="btn btn-primary map-location-button"
+                  id="gpsButton"
+                  aria-label="현재 위치 찾기"
                   title="현재 위치 찾기">
                   <span aria-hidden="true">◎</span>
                   현재 위치
                 </button>
               </div>
+
               <div class="map-main-panel">
 
                 <div id="kakaoMap" class="kakao-map" aria-label="카카오 지도"></div>
 
                 <div class="map-controls">
+                  <button type="button" class="btn btn-light" id="mapZoomInBtn">
+                    확대 +
+                  </button>
 
-                  <button type="button" class="btn btn-light" id="mapZoomInBtn">확대 +</button>
+                  <button type="button" class="btn btn-light" id="mapZoomOutBtn">
+                    축소 -
+                  </button>
 
-                  <button type="button" class="btn btn-light" id="mapZoomOutBtn">축소 -</button>
+                  <button type="button" class="btn btn-light" id="mapRecenterBtn">
+                    기준 위치로
+                  </button>
 
-                  <button type="button" class="btn btn-light" id="mapRecenterBtn">기준 위치로</button>
-
-                  <span id="mapAddressLabel" class="map-coord-label">기준 위치 대기</span>
-
+                  <span id="mapAddressLabel" class="map-coord-label">
+                    기준 위치 대기
+                  </span>
                 </div>
 
                 <form id="mapSearchForm" class="map-search-form">
-                  <input id="mapSearchInput" type="text" placeholder="주소나 장소 검색 (예: 부산 남구 대연동)" />
+                  <input
+                    id="mapSearchInput"
+                    type="text"
+                    placeholder="주소나 장소 검색 (예: 부산 남구 대연동)" />
 
                   <button type="submit" class="btn btn-primary">
                     장소 검색
@@ -469,17 +442,21 @@
 
               </div>
             </div>
+
+            <!-- 지도 거래 탐색 -->
             <section class="map-data-workspace" id="mapClusterPanel">
+
               <div class="map-workspace-heading">
                 <div>
                   <span class="map-workspace-eyebrow">PROPERTY EXPLORER</span>
                   <h3>지도에서 거래 살펴보기</h3>
-                  <p>지도에서 군집을 선택하고 포함된 거래 정보를 확인합니다.</p>
+                  <p>지도 군집과 실제 거래 정보를 확인합니다.</p>
                 </div>
                 <span class="map-data-status">데이터 연결 대기</span>
               </div>
 
               <div class="map-workspace-grid">
+
                 <section class="map-workspace-card">
                   <div class="map-workspace-card-heading">
                     <span class="map-step">01</span>
@@ -527,170 +504,167 @@
                     ☆ 관심 거래 등록
                   </button>
                 </section>
+
               </div>
 
               <p class="map-workspace-notice">
                 현재 실거래 좌표가 제공되지 않아 군집과 개별 거래 위치는 표시되지 않습니다.
                 데이터 연결 후 실제 확인 가능한 정보만 표시합니다.
               </p>
+
             </section>
           </div>
 
-          <!-- API 안내 -->
-          <div class="notice-banner" id="dataNoticeBanner" style="margin-top: 16px;">
-
+          <!-- 데이터 연결 상태 -->
+          <div class="notice-banner" id="dataNoticeBanner">
             <strong>데이터 연결 상태</strong>
-
             <p>
               실제 데이터 제공 여부와 외부 서비스 연결 상태를 확인합니다.
               <span id="dataModeLabel">API 확인 중</span>
             </p>
-
           </div>
 
         </section>
-
         <!-- 지도 메뉴 -->
-        <section class="scroll-section card" id="sec-map">
-
-          <div class="card-header">
-            <div>
-              <h2>지도·현재 위치</h2>
-              <p class="section-description">
-                현재 위치를 지도에 표시하고 지도 화면을 확인할 수 있습니다.
-              </p>
-            </div>
-
-            <button type="button" class="btn btn-primary" data-target="dashboardMapBlock">지도 화면으로 이동
-            </button>
-          </div>
-
-        </section>
-
-        <!-- 실거래 검색 -->
+<!-- 실거래 검색 -->
         <section class="scroll-section search-panel" id="sec-search">
 
-          <div class="card-header">
-            <div>
-              <h2>아파트 실거래 조회</h2>
-              <p class="section-description">
-                지역과 계약월을 선택해 국토교통부 아파트 계약 기록을 조회합니다. 과거 거래 자료이며 현재 판매 중인 매물 정보가 아닙니다.
-              </p>
-            </div>
-          </div>
+  <div class="search-page-heading">
+    <div>
+      <span class="home-section-eyebrow">REAL TRANSACTION DATA</span>
+      <h2>아파트 실거래 조회</h2>
+      <p class="section-description">
+        지역과 계약 조건을 선택해 실제 신고된 아파트 거래 기록을 조회합니다.
+        과거 거래 자료이며 현재 판매 중인 매물 정보가 아닙니다.
+      </p>
+    </div>
+    <span class="search-data-type">국토교통부 실거래 자료</span>
+  </div>
 
-          <div class="search-grid">
+  <div class="search-filter-panel">
 
-            <div class="field">
-              <label for="provinceSelect">시도</label>
-              <select id="provinceSelect">
-                <option value="">시도 선택</option>
-              </select>
-            </div>
+    <div class="search-filter-heading">
+      <div>
+        <span class="search-step">01 · SEARCH CONDITION</span>
+        <h3>조회 조건 설정</h3>
+        <p>원하는 지역과 거래 조건을 선택하세요.</p>
+      </div>
+    </div>
 
-            <div class="field">
-              <label for="regionSelect">시군구</label>
-              <select id="regionSelect" disabled>
-                <option value="">먼저 시도를 선택하세요</option>
-              </select>
-            </div>
+    <div class="search-grid">
 
-            <div class="field">
-              <label for="propertyTypeSelect">조회할 주택 유형</label>
-              <select id="propertyTypeSelect">
-                <option value="전체">전체</option>
-                <option value="아파트">아파트</option>
-                <option value="빌라·연립" disabled>빌라·연립 (미지원)</option>
-                <option value="오피스텔" disabled>오피스텔 (미지원)</option>
-                <option value="상가·업무용" disabled>상가·업무용 (미지원)</option>
-                <option value="토지" disabled>토지 (미지원)</option>
-              </select>
-            </div>
+      <div class="field">
+        <label for="provinceSelect">시도</label>
+        <select id="provinceSelect">
+          <option value="">시도 선택</option>
+        </select>
+      </div>
 
-            <div class="field">
-              <label for="dealTypeSelect">계약 유형</label>
-              <select id="dealTypeSelect">
-                <option value="전체">전체</option>
-                <option value="매매">매매</option>
-                <option value="전월세">전월세</option>
-                <option value="전세">전세</option>
-                <option value="월세">월세</option>
-                <option value="공매" disabled>공매 (미지원)</option>
-              </select>
-            </div>
+      <div class="field">
+        <label for="regionSelect">시군구</label>
+        <select id="regionSelect" disabled>
+          <option value="">먼저 시도를 선택하세요</option>
+        </select>
+      </div>
 
-            <div class="field">
-              <label for="dealMonthInput">계약월</label>
-              <input id="dealMonthInput" type="month" />
-            </div>
+      <div class="field">
+        <label for="propertyTypeSelect">조회할 주택 유형</label>
+        <select id="propertyTypeSelect">
+          <option value="전체">전체</option>
+          <option value="아파트">아파트</option>
+          <option value="빌라·연립" disabled>빌라·연립 (미지원)</option>
+          <option value="오피스텔" disabled>오피스텔 (미지원)</option>
+          <option value="상가·업무용" disabled>상가·업무용 (미지원)</option>
+          <option value="토지" disabled>토지 (미지원)</option>
+        </select>
+      </div>
 
-            <div class="field">
-              <label for="keywordInput">단지명·법정동 검색</label>
-              <input id="keywordInput" type="text" placeholder="단지명 또는 법정동 입력" />
-            </div>
+      <div class="field">
+        <label for="dealTypeSelect">계약 유형</label>
+        <select id="dealTypeSelect">
+          <option value="전체">전체</option>
+          <option value="매매">매매</option>
+          <option value="전월세">전월세</option>
+          <option value="전세">전세</option>
+          <option value="월세">월세</option>
+          <option value="공매" disabled>공매 (미지원)</option>
+        </select>
+      </div>
 
-          </div>
+      <div class="field">
+        <label for="dealMonthInput">계약월</label>
+        <input id="dealMonthInput" type="month" />
+      </div>
 
-          <div class="price-box">
+      <div class="field">
+        <label for="keywordInput">단지명·법정동 검색</label>
+        <input id="keywordInput" type="text" placeholder="단지명 또는 법정동 입력" />
+      </div>
 
-            <div class="price-header">
-              <strong>거래 금액·보증금 범위 (만원)</strong>
+    </div>
 
-              <div class="price-inputs">
-                <input id="minPriceInput" type="number" min="0" max="150000" step="1000" value="0" />
+    <div class="price-box">
 
-                <span>~</span>
+      <div class="price-header">
+        <div>
+          <span class="search-step">02 · PRICE RANGE</span>
+          <strong>거래 금액·보증금 범위</strong>
+          <p>단위: 만원</p>
+        </div>
 
-                <input id="maxPriceInput" type="number" min="0" max="150000" step="1000" value="50000" />
-              </div>
-            </div>
+        <div class="price-inputs">
+          <input id="minPriceInput" type="number" min="0" max="150000" step="1000" value="0" aria-label="최저 금액" />
+          <span>~</span>
+          <input id="maxPriceInput" type="number" min="0" max="150000" step="1000" value="50000" aria-label="최고 금액" />
+        </div>
+      </div>
 
-            <div class="price-scroll-chips" role="region" aria-label="금액대 빠른 선택">
+      <div class="price-scroll-chips" role="group" aria-label="금액대 빠른 선택">
+        <button type="button" class="price-chip" data-min="0" data-max="10000">1억 이하</button>
+        <button type="button" class="price-chip" data-min="0" data-max="30000">3억 이하</button>
+        <button type="button" class="price-chip active" data-min="0" data-max="50000">5억 이하</button>
+        <button type="button" class="price-chip" data-min="30000" data-max="80000">3~8억</button>
+        <button type="button" class="price-chip" data-min="0" data-max="150000">전체 금액</button>
+      </div>
 
-              <button type="button" class="price-chip" data-min="0" data-max="10000">1억 이하</button>
+      <div class="range-grid">
+        <div>
+          <label for="minPriceRange">최저 금액</label>
+          <input id="minPriceRange" type="range" min="0" max="150000" step="1000" value="0" />
+        </div>
+        <div>
+          <label for="maxPriceRange">최고 금액</label>
+          <input id="maxPriceRange" type="range" min="0" max="150000" step="1000" value="50000" />
+        </div>
+      </div>
 
-              <button type="button" class="price-chip" data-min="0" data-max="30000">3억 이하</button>
+    </div>
 
-              <button type="button" class="price-chip active" data-min="0" data-max="50000">5억 이하</button>
+    <div class="search-actions">
+      <button type="button" class="btn btn-light" id="resetBtn">조건 초기화</button>
+      <button type="button" class="btn btn-primary" id="searchBtn">조건에 맞는 거래 조회</button>
+    </div>
 
-              <button type="button" class="price-chip" data-min="30000" data-max="80000">3~8억</button>
+  </div>
 
-              <button type="button" class="price-chip" data-min="0" data-max="150000">전체 금액</button>
+  <div class="search-results-section">
 
-            </div>
+    <div class="search-results-heading">
+      <div>
+        <span class="search-step">03 · SEARCH RESULTS</span>
+        <h3>조회 결과</h3>
+        <p>선택한 조건에 해당하는 실제 거래 기록입니다.</p>
+      </div>
+    </div>
 
-            <div class="range-grid">
+    <p id="searchStatus" role="status" aria-live="polite"></p>
+    <div id="searchResultList" class="result-list"></div>
+    <div id="searchPagination" class="pagination-bar" aria-label="검색 결과 페이지"></div>
 
-              <div>
-                <label for="minPriceRange">최저 금액</label>
-                <input id="minPriceRange" type="range" min="0" max="150000" step="1000" value="0" />
-              </div>
+  </div>
 
-              <div>
-                <label for="maxPriceRange">최고 금액</label>
-                <input id="maxPriceRange" type="range" min="0" max="150000" step="1000" value="50000" />
-              </div>
-
-            </div>
-          </div>
-
-          <div class="search-actions">
-
-            <button type="button" class="btn btn-light" id="resetBtn">조건 초기화</button>
-
-            <button type="button" class="btn btn-primary" id="searchBtn">조건에 맞는 거래 조회</button>
-
-          </div>
-
-          <p id="searchStatus" role="status" aria-live="polite"></p>
-
-          <div id="searchResultList" class="result-list"></div>
-
-          <div id="searchPagination" class="pagination-bar" aria-label="검색 결과 페이지"></div>
-
-        </section>
-
-        <!-- 예산별 탐색 -->
+</section>
+<!-- 예산별 탐색 -->
         <section class="scroll-section card" id="sec-recommend">
 
           <div class="card-header">
@@ -765,10 +739,10 @@
           </div>
 
           <div class="status-panel">
-            <strong>온비드 공매 데이터 미연동</strong>
-
+            <strong>온비드 서비스 준비 중</strong>
             <p>
-              현재 온비드 공매 물건 조회 기능이 연결되지 않았습니다. 실제 입찰 가능한 물건이나 입찰 일정은 제공되지 않습니다.
+              공매 물건 조회와 입찰 정보 기능을 준비하고 있습니다.
+              서비스가 완성되면 실제 확인 가능한 정보만 제공합니다.
             </p>
           </div>
 

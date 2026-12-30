@@ -1,0 +1,254 @@
+/* =========================================
+   집괌 - 홈 화면 전용 디자인
+   적용 범위: #sec-dashboard 내부만
+   ========================================= */
+
+#sec-dashboard {
+  background: var(--bg, #FAF7F0);
+  color: var(--text, #263238);
+  padding: 28px;
+  border-radius: 20px;
+}
+
+/* 홈 화면 제목 */
+#sec-dashboard .home-intro {
+  margin-bottom: 26px;
+  padding: 8px 2px;
+}
+
+#sec-dashboard .home-intro h1,
+#sec-dashboard .home-intro h2 {
+  color: var(--text, #263238);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.35;
+  margin: 0 0 10px;
+}
+
+#sec-dashboard .home-intro p {
+  color: var(--muted, #74817C);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* 공통 작은 안내 문구 */
+#sec-dashboard .home-eyebrow,
+#sec-dashboard .home-section-eyebrow {
+  color: var(--navy, #176B57);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+/* 상단 정보 카드 */
+#sec-dashboard .home-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+#sec-dashboard .home-overview-card {
+  min-width: 0;
+  min-height: 132px;
+  padding: 22px;
+  border: 1px solid var(--border, #E4E9E6);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface, #FFFFFF);
+  color: var(--text, #263238);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast, 0.18s ease),
+    box-shadow var(--transition-normal, 0.25s ease),
+    border-color var(--transition-normal, 0.25s ease);
+}
+
+#sec-dashboard .home-overview-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary, #18AD85);
+  box-shadow: 0 10px 26px rgba(35, 91, 73, 0.08);
+}
+
+#sec-dashboard .home-overview-card strong {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+#sec-dashboard .home-overview-card p {
+  margin: 0;
+  color: var(--muted, #74817C);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 지도 영역 */
+#sec-dashboard #dashboardMapBlock {
+  overflow: hidden;
+  margin-bottom: 22px;
+  padding: 22px;
+  border: 1px solid var(--border, #E4E9E6);
+  border-radius: 20px;
+  background: var(--surface, #FFFFFF);
+  box-shadow: 0 5px 20px rgba(38, 50, 56, 0.035);
+}
+
+#sec-dashboard #dashboardMapBlock h2,
+#sec-dashboard #dashboardMapBlock h3 {
+  color: var(--text, #263238);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+#sec-dashboard #gpsStatus,
+#sec-dashboard .map-workspace-notice {
+  color: var(--muted, #74817C);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#sec-dashboard #gpsButton {
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary, #18AD85);
+  color: #FFFFFF;
+  font-weight: 700;
+  transition: opacity 0.2s ease;
+}
+
+#sec-dashboard #gpsButton:hover {
+  opacity: 0.86;
+}
+
+#sec-dashboard #kakaoMap {
+  overflow: hidden;
+  width: 100%;
+  min-height: 340px;
+  border: 1px solid var(--border, #E4E9E6);
+  border-radius: 14px;
+  background: #F1F3EF;
+}
+
+/* 지도 검색 및 조작 버튼 */
+#sec-dashboard #mapSearchInput {
+  min-width: 0;
+  border: 1px solid var(--border, #E4E9E6);
+  border-radius: 10px;
+}
+
+#sec-dashboard #mapZoomInBtn,
+#sec-dashboard #mapZoomOutBtn,
+#sec-dashboard #mapRecenterBtn {
+  border: 1px solid var(--border, #E4E9E6);
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: var(--text, #263238);
+  cursor: pointer;
+}
+
+/* 지도 데이터 작업 영역 */
+#sec-dashboard #mapClusterPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+#sec-dashboard #mapClusterList,
+#sec-dashboard #mapListingDetail {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border, #E4E9E6);
+  border-radius: 14px;
+  background: #FCFDFB;
+}
+
+#sec-dashboard .map-workspace-notice {
+  margin-top: 14px;
+}
+
+/* 데이터 연결 안내 */
+#sec-dashboard #dataNoticeBanner {
+  margin-top: 18px;
+  padding: 17px 20px;
+  border: 1px solid #E7E8D8;
+  border-radius: 14px;
+  background: var(--accent-soft, #FFF9D9);
+}
+
+#sec-dashboard #dataNoticeBanner strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text, #263238);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#sec-dashboard #dataNoticeBanner p {
+  margin: 0;
+  color: var(--muted, #74817C);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* 태블릿 */
+@media (max-width: 900px) {
+  #sec-dashboard {
+    padding: 20px;
+  }
+
+  #sec-dashboard .home-overview-grid {
+    gap: 12px;
+  }
+
+  #sec-dashboard .home-overview-card {
+    padding: 17px;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 640px) {
+  #sec-dashboard {
+    padding: 15px;
+    border-radius: 0;
+  }
+
+  #sec-dashboard .home-intro {
+    margin-bottom: 18px;
+  }
+
+  #sec-dashboard .home-intro h1,
+  #sec-dashboard .home-intro h2 {
+    font-size: 25px;
+  }
+
+  #sec-dashboard .home-overview-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 17px;
+  }
+
+  #sec-dashboard .home-overview-card {
+    min-height: auto;
+    padding: 17px;
+  }
+
+  #sec-dashboard #dashboardMapBlock {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  #sec-dashboard #kakaoMap {
+    min-height: 260px;
+  }
+
+  #sec-dashboard #mapClusterPanel {
+    grid-template-columns: 1fr;
+  }
+}

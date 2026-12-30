@@ -142,75 +142,82 @@ function renderPublicAuctions(data) {
 
   if (status) {
     status.innerHTML = `
-  <strong> 한국자산관리공사 온비드 공매 공고</strong >
-    <p>
-      전체 조회 결과 ${totalCount.toLocaleString("ko-KR")}건 중
-      현재 ${items.length}건을 표시하고 있습니다.
-      공고 목록이며 개별 물건의 현재 입찰 가능 여부와는 다를 수 있습니다.
-    </p>
-`;
+      <strong>한국자산관리공사 온비드 공매 공고</strong>
+      <p>
+        전체 조회 결과 ${totalCount.toLocaleString("ko-KR")}건 중
+        현재 ${items.length}건을 표시하고 있습니다.
+        공고 목록이며 개별 물건의 현재 입찰 가능 여부와는 다를 수 있습니다.
+      </p>
+    `;
   }
 
   if (items.length === 0) {
     list.innerHTML = `
-  <div class="empty-box" >
-    조회 기간에 해당하는 공매 공고가 없습니다.
+      <div class="empty-box">
+        조회 기간에 해당하는 공매 공고가 없습니다.
       </div>
-  `;
+    `;
     return;
   }
 
   list.innerHTML = items.map((item) => `
-  <article class="result-card" >
-    <div class="result-card-content">
+    <article class="result-card auction-card">
+      <div class="result-card-content">
 
-      <div class="result-meta">
-        ${escapeAuctionHTML(item.prptDivNm || "재산 구분 미확인")}
-        ·
-        ${escapeAuctionHTML(item.dspsMthodNm || "처분 방식 미확인")}
+        <div class="auction-card-top">
+          <span class="auction-category">
+            ${escapeAuctionHTML(item.prptDivNm || "재산 구분 미확인")}
+          </span>
+          <span class="auction-method">
+            ${escapeAuctionHTML(item.dspsMthodNm || "처분 방식 미확인")}
+          </span>
+        </div>
+
+        <h3 class="auction-title">
+          ${escapeAuctionHTML(item.onbidPbancNm || "공고명 미확인")}
+        </h3>
+
+        <div class="auction-info-grid">
+
+          <div class="auction-info-item">
+            <span>공고기관</span>
+            <strong>${escapeAuctionHTML(item.orgNm || "기관 정보 없음")}</strong>
+          </div>
+
+          <div class="auction-info-item">
+            <span>공고번호</span>
+            <strong>${escapeAuctionHTML(item.pbancMngNo || "번호 없음")}</strong>
+          </div>
+
+          <div class="auction-info-item">
+            <span>입찰 방식</span>
+            <strong>${escapeAuctionHTML(item.bidDivNm || "정보 없음")}</strong>
+          </div>
+
+          <div class="auction-info-item">
+            <span>공고일</span>
+            <strong>${escapeAuctionHTML(formatAuctionDate(item.pbancYmd))}</strong>
+          </div>
+
+          <div class="auction-info-item auction-period">
+            <span>입찰 기간</span>
+            <strong>
+              ${escapeAuctionHTML(formatAuctionDate(item.cltrBidBgngDt))}
+              <span class="auction-period-separator">~</span>
+              ${escapeAuctionHTML(formatAuctionDate(item.cltrBidEndDt))}
+            </strong>
+          </div>
+
+          <div class="auction-info-item">
+            <span>개찰 일시</span>
+            <strong>${escapeAuctionHTML(formatAuctionDate(item.cltrOpbdDt))}</strong>
+          </div>
+
+        </div>
       </div>
-
-      <h3>
-        ${escapeAuctionHTML(item.onbidPbancNm || "공고명 미확인")}
-      </h3>
-
-      <p>
-        공고기관:
-        ${escapeAuctionHTML(item.orgNm || "기관 정보 없음")}
-      </p>
-
-      <p>
-        공고번호:
-        ${escapeAuctionHTML(item.pbancMngNo || "번호 없음")}
-      </p>
-
-      <p>
-        입찰 방식:
-        ${escapeAuctionHTML(item.bidDivNm || "정보 없음")}
-      </p>
-
-      <p>
-        공고일:
-        ${escapeAuctionHTML(formatAuctionDate(item.pbancYmd))}
-      </p>
-
-      <p>
-        입찰 기간:
-        ${escapeAuctionHTML(formatAuctionDate(item.cltrBidBgngDt))}
-        ~
-        ${escapeAuctionHTML(formatAuctionDate(item.cltrBidEndDt))}
-      </p>
-
-      <p>
-        개찰 일시:
-        ${escapeAuctionHTML(formatAuctionDate(item.cltrOpbdDt))}
-      </p>
-
-    </div>
     </article>
   `).join("");
 }
-
 // =========================================================
 // 온비드 공매 조회
 // =========================================================
@@ -520,5 +527,4 @@ async function bootstrap() {
 // =========================================================
 
 bootstrap();
-```
 
