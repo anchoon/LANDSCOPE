@@ -588,6 +588,12 @@ async function updateTransactions(transactions) {
         successCount++;
 
         maps.event.addListener(marker, "click", () => {
+            window.dispatchEvent(
+                new CustomEvent("landscope:map-transactions-selected", {
+                    detail: { items }
+                })
+            );
+
             const transactionHTML = items
                 .slice(0, 8)
                 .map((item) => {
@@ -644,7 +650,12 @@ async function updateTransactions(transactions) {
     }
 
     transactionClusterer.addMarkers(markers);
-
+    console.log("[군집 최종 등록 진단]", {
+        markerCount: markers.length,
+        clustererType: transactionClusterer?.constructor?.name,
+        mapLevel: mapInstance?.getLevel(),
+        mapReady: Boolean(mapInstance)
+    });
     setMapMessage(
         `기준 위치 반경 ${transactionRadius / 1000}km 내 실거래 위치 ${successCount}개 / 전체 거래 기록 ${transactions.length}건`
     );

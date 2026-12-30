@@ -22,7 +22,7 @@ export function initTransactionExplorer() {
 
   if (!panel) {
     console.warn("지도 거래 탐색 패널을 찾을 수 없습니다.");
-    return { updateTransactions: () => {} };
+    return { updateTransactions: () => { } };
   }
 
   const cards = panel.querySelectorAll(
@@ -31,7 +31,7 @@ export function initTransactionExplorer() {
 
   if (cards.length < 3) {
     console.warn("지도 거래 탐색 카드 구조가 예상과 다릅니다.");
-    return { updateTransactions: () => {} };
+    return { updateTransactions: () => { } };
   }
 
   const [clusterCard, listCard, detailCard] = cards;
@@ -47,7 +47,7 @@ export function initTransactionExplorer() {
   );
 
   if (!clusterHeading || !listHeading || !detailHeading) {
-    return { updateTransactions: () => {} };
+    return { updateTransactions: () => { } };
   }
 
   const clusterContent = document.createElement("div");
@@ -69,6 +69,7 @@ export function initTransactionExplorer() {
 
   detailCard.querySelector(".map-favorite-button")?.remove();
 
+  let allTransactions = [];
   let transactions = [];
   let selectedTransaction = null;
 
@@ -132,13 +133,19 @@ export function initTransactionExplorer() {
     const favoriteIds = getFavorites();
     const isFavorite = favoriteIds.includes(String(item.id));
 
+    const areaText = item.area
+      ? `${item.area}㎡ (약 ${(item.area * 0.3025).toFixed(1)}평)`
+      : "정보 없음";
+
     const details = [
       ["거래 가격", formatPrice(item.priceMan)],
       ["계약일", item.dealDate || "정보 없음"],
-      ["전용 면적", item.area ? `${item.area}㎡` : "정보 없음"],
+      ["전용 면적", areaText],
       ["층수", item.floor ? `${item.floor}층` : "정보 없음"],
       ["준공 연도", item.buildYear ? `${item.buildYear}년` : "정보 없음"],
+      ["아파트 동", item.aptDong || "정보 없음"],
       ["지역", item.dong || item.region || "정보 없음"],
+      ["도로명 주소", item.roadAddress || "정보 없음"],
       ["지번", item.jibun || "정보 없음"],
       ["거래 상태", item.cancelled ? "계약 취소" : "거래 기록"]
     ];
@@ -209,33 +216,62 @@ export function initTransactionExplorer() {
 
   function updateTransactions(items) {
     console.count("[군집 거래] updateTransactions 호출");
-    console.log("[군집 거래] 전달 데이터:", Array.isArray(items) ? items.length : "배열 아님");
-    transactions = Array.isArray(items)
+    console.log(
+      "[군집 거래] 전달 데이터:",
+      Array.isArray(items) ? items.length : "배열 아님"
+    );
+
+    allTransactions = Array.isArray(items)
       ? items.filter((item) =>
-          item &&
-          item.id &&
-          item.isCurrentListing === false &&
-          item.dataType === "actual_transaction"
-        )
+        item &&
+        item.id &&
+        item.isCurrentListing === false &&
+        item.dataType === "actual_transaction"
+      )
       : [];
 
-    if (
-      selectedTransaction &&
-      !transactions.some((item) => item.id === selectedTransaction.id)
-    ) {
-      selectedTransaction = null;
-    }
+    transactions = [...allTransactions];
+
+    selectedTransaction = null;
 
     console.log("[군집 거래] 필터 통과 건수:", transactions.length);
     console.log("[군집 거래] 첫 거래 필드:", items?.[0]);
+
     renderClusterStatus();
     renderList();
     renderDetail();
   }
 
+  window.addEventListener("landscope:map-transactions-selected", (event) => {
+    const selectedItems = event.detail?.items;
+
+    if (!Array.isArray(selectedItems) || !selectedItems.length) return;
+
+    const selectedIds = new Set(
+      selectedItems
+        .filter((item) => item?.id)
+        .map((item) => String(item.id))
+    );
+
+    if (!selectedIds.size) return;
+
+    transactions = allTransactions.filter((item) =>
+      selectedIds.has(String(item.id))
+    );
+
+    selectedTransaction = null;
+
+    renderClusterStatus();
+    renderList();
+    renderDetail();
+
+    panel.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    console.log("[지도 선택] 탐색기에 표시된 거래:", transactions.length);
+  });
 
   return { updateTransactions };
 }
-
-
-

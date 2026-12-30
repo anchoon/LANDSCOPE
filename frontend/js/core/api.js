@@ -80,13 +80,17 @@ function normalizeProperty(item, regionLabel) {
         monthlyRentMan: toNumber(item.monthlyRentMan ?? original.monthlyRent),
 
         // 면적 및 건물 정보
+        // 면적 및 건물 정보
         area: toNumber(item.area ?? original.excluUseAr),
         floor: toNumber(item.floor ?? original.floor),
-        builtYear: toNumber(item.buildYear ?? original.buildYear),
+        buildYear: toNumber(item.buildYear ?? item.builtYear ?? original.buildYear),
+
+        // 아파트 동 정보
+        aptDong: item.aptDong || original.aptDong || "",
 
         // 주소 정보
         address: item.address || "",
-        roadAddress: item.roadAddress || original.roadnm || "",
+        roadAddress: item.roadAddress || original.roadAddress || original.roadnm || "",
         jibun: item.jibun || original.jibun || "",
         aptSeq: original.aptSeq || "",
 
