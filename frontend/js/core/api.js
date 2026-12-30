@@ -242,7 +242,7 @@ export async function fetchPublicAuctions({
     startDate,
     endDate,
     pageNo = 1,
-    numOfRows = 20,
+    numOfRows = 10,
 } = {}) {
     const params = new URLSearchParams({
         opbd_dt_start: startDate,

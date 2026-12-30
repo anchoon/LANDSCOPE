@@ -31,25 +31,99 @@ function renderPaginationBar(containerId, pageState, onSelectPage) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  if (pageState.totalItems <= pageState.pageSize) {
+  const totalItems = Number(pageState.totalItems) || 0;
+  const pageSize = Number(pageState.pageSize) || PAGE_SIZE;
+  const totalPages = Math.max(1, Number(pageState.totalPages) || 1);
+  const currentPage = Math.min(
+    totalPages,
+    Math.max(1, Number(pageState.page) || 1)
+  );
+
+  if (totalItems <= pageSize || totalPages <= 1) {
     container.innerHTML = "";
+    container.onclick = null;
     return;
   }
 
   const buttons = [];
-  for (let n = 1; n <= pageState.totalPages; n += 1) {
-    const activeClass = n === pageState.page ? "active" : "";
-    buttons.push(
-      `<button type="button" class="btn btn-light ${activeClass}" data-page="${n}">${n}</button>`
+
+  const addButton = (page, label, className = "", disabled = false, ariaLabel = "") => {
+    buttons.push(`
+      <button
+        type="button"
+        class="btn btn-light pagination-button ${className}"
+        data-page="${page}"
+        ${disabled ? "disabled" : ""}
+        ${ariaLabel ? `aria-label="${ariaLabel}"` : ""}
+        ${page === currentPage ? 'aria-current="page"' : ""}
+      >${label}</button>
+    `);
+  };
+
+  const addEllipsis = () => {
+    buttons.push('<span class="pagination-ellipsis" aria-hidden="true">...</span>');
+  };
+
+  addButton(
+    currentPage - 1,
+    String.fromCharCode(0xC774, 0xC804) + " " + String.fromCharCode(0xD398, 0xC774, 0xC9C0),
+    "pagination-prev",
+    currentPage <= 1,
+    String.fromCharCode(0xC774, 0xC804) + " " + String.fromCharCode(0xD398, 0xC774, 0xC9C0)
+  );
+
+  const visiblePages = new Set([
+    1,
+    totalPages,
+    currentPage - 1,
+    currentPage,
+    currentPage + 1
+  ]);
+
+  const pagesToShow = [...visiblePages]
+    .filter((page) => page >= 1 && page <= totalPages)
+    .sort((a, b) => a - b);
+
+  let previousPage = 0;
+
+  pagesToShow.forEach((page) => {
+    if (previousPage && page - previousPage > 1) {
+      addEllipsis();
+    }
+
+    addButton(
+      page,
+      page,
+      page === currentPage ? "active" : "",
+      false,
+      `${page}` + String.fromCharCode(0xD398, 0xC774, 0xC9C0) + " " + String.fromCharCode(0xD398, 0xC774, 0xC9C0)
     );
-  }
+
+    previousPage = page;
+  });
+
+  addButton(
+    currentPage + 1,
+    String.fromCharCode(0xB2E4, 0xC74C) + " " + String.fromCharCode(0xD398, 0xC774, 0xC9C0),
+    "pagination-next",
+    currentPage >= totalPages,
+    String.fromCharCode(0xB2E4, 0xC74C) + " " + String.fromCharCode(0xD398, 0xC774, 0xC9C0)
+  );
+
   container.innerHTML = buttons.join("");
 
-  container.onclick = (e) => {
-    const btn = e.target.closest("button[data-page]");
-    if (!btn) return;
-    const nextPage = Number(btn.dataset.page);
-    if (Number.isFinite(nextPage) && nextPage !== pageState.page) {
+  container.onclick = (event) => {
+    const button = event.target.closest("button[data-page]");
+    if (!button || button.disabled) return;
+
+    const nextPage = Number(button.dataset.page);
+
+    if (
+      Number.isFinite(nextPage) &&
+      nextPage >= 1 &&
+      nextPage <= totalPages &&
+      nextPage !== currentPage
+    ) {
       onSelectPage(nextPage);
     }
   };

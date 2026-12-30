@@ -37,7 +37,13 @@ let dataRequestId = 0;
 
 // 거래 탐색기는 실제 데이터가 준비된 뒤 초기화
 let transactionExplorer = null;
+// =========================================================
+// 온비드 공매 페이지 상태
+// =========================================================
 
+let publicAuctionDateRange = null;
+let publicAuctionRequestId = 0;
+const PUBLIC_AUCTION_PAGE_SIZE = 10;
 // =========================================================
 // 거래 탐색기 안전 초기화 및 갱신
 // =========================================================
@@ -95,6 +101,7 @@ async function fetchLiveListings(params = {}) {
   }
 }
 
+
 // =========================================================
 // 공매 데이터 HTML 안전 처리
 // =========================================================
@@ -117,18 +124,18 @@ function formatAuctionDate(value) {
   const text = String(value ?? "");
 
   if (/^\d{12}$/.test(text)) {
-    return `${text.slice(0, 4)}.${text.slice(4, 6)}.${text.slice(6, 8)} ${text.slice(8, 10)}:${text.slice(10, 12)} `;
+    return `${text.slice(0, 4)}.${text.slice(4, 6)}.${text.slice(6, 8)} ${text.slice(8, 10)}:${text.slice(10, 12)}`;
   }
 
   if (/^\d{8}$/.test(text)) {
-    return `${text.slice(0, 4)}.${text.slice(4, 6)}.${text.slice(6, 8)} `;
+    return `${text.slice(0, 4)}.${text.slice(4, 6)}.${text.slice(6, 8)}`;
   }
 
   return text || "정보 없음";
 }
 
 // =========================================================
-// 온비드 공매 목록 렌더링
+// 온비드 공매 목록 및 페이지네이션
 // =========================================================
 
 function renderPublicAuctions(data) {
@@ -139,6 +146,9 @@ function renderPublicAuctions(data) {
 
   const items = Array.isArray(data?.items) ? data.items : [];
   const totalCount = Number(data?.totalCount ?? items.length);
+  const pageNo = Number(data?.pageNo || 1);
+  const pageSize = Number(data?.numOfRows || PUBLIC_AUCTION_PAGE_SIZE);
+  const totalPages = Math.ceil(totalCount / pageSize);
 
   if (status) {
     status.innerHTML = `
@@ -157,9 +167,11 @@ function renderPublicAuctions(data) {
         조회 기간에 해당하는 공매 공고가 없습니다.
       </div>
     `;
+    document.getElementById("auctionPagination")?.remove();
     return;
   }
 
+  // 공매 카드 출력
   list.innerHTML = items.map((item) => `
     <article class="result-card auction-card">
       <div class="result-card-content">
@@ -217,77 +229,130 @@ function renderPublicAuctions(data) {
       </div>
     </article>
   `).join("");
+
+  // 기존 페이지네이션 제거
+  document.getElementById("auctionPagination")?.remove();
+
+  if (totalPages <= 1) return;
+
+  // 페이지네이션 생성
+  const pagination = document.createElement("div");
+  pagination.id = "auctionPagination";
+  pagination.className = "auction-pagination";
+
+  pagination.innerHTML = `
+    <button
+      type="button"
+      class="auction-page-button"
+      data-page="${pageNo - 1}"
+      ${pageNo <= 1 ? "disabled" : ""}
+    >
+      이전
+    </button>
+
+    <span class="auction-page-current">
+      ${pageNo.toLocaleString("ko-KR")}
+      <span>/</span>
+      ${totalPages.toLocaleString("ko-KR")}
+    </span>
+
+    <button
+      type="button"
+      class="auction-page-button"
+      data-page="${pageNo + 1}"
+      ${pageNo >= totalPages ? "disabled" : ""}
+    >
+      다음
+    </button>
+  `;
+
+  list.insertAdjacentElement("afterend", pagination);
+
+  pagination.querySelectorAll("[data-page]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const nextPage = Number(button.dataset.page);
+
+      if (nextPage >= 1 && nextPage <= totalPages) {
+        loadPublicAuctions(nextPage);
+
+        document.getElementById("sec-public")?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    });
+  });
 }
+
 // =========================================================
-// 온비드 공매 조회
+// 온비드 공매 데이터 조회
 // =========================================================
 
-async function loadPublicAuctions() {
+async function loadPublicAuctions(pageNo = 1) {
   const list = document.getElementById("publicList");
   const status = document.querySelector("#sec-public .status-panel");
 
-  if (list) {
-    list.innerHTML = `
-  <div class="empty-box" >
-    온비드 공매 공고를 불러오는 중입니다...
-      </div>
-  `;
-  }
+  if (!list) return;
 
-  if (status) {
-    status.innerHTML = `
-  <strong> 온비드 공매 데이터 조회 중</strong >
-    <p>한국자산관리공사 공공데이터를 확인하고 있습니다.</p>
-`;
-  }
+  const requestId = ++publicAuctionRequestId;
 
-  try {
+  if (!publicAuctionDateRange) {
     const now = new Date();
     const end = new Date(now);
 
     end.setDate(end.getDate() + 90);
 
-    const toDateString = (date) => {
-      return (
-        `${date.getFullYear()}` +
-        `${String(date.getMonth() + 1).padStart(2, "0")}` +
-        `${String(date.getDate()).padStart(2, "0")}`
-      );
-    };
+    const toDateString = (date) =>
+      `${date.getFullYear()}` +
+      `${String(date.getMonth() + 1).padStart(2, "0")}` +
+      `${String(date.getDate()).padStart(2, "0")}`;
 
-    const data = await fetchPublicAuctions({
+    publicAuctionDateRange = {
       startDate: toDateString(now),
       endDate: toDateString(end),
-      pageNo: 1,
-      numOfRows: 20,
+    };
+  }
+
+  if (status) {
+    status.innerHTML = `
+      <strong>온비드 공매 데이터 조회 중</strong>
+      <p>${pageNo}페이지 공고를 불러오고 있습니다.</p>
+    `;
+  }
+
+  try {
+    const data = await fetchPublicAuctions({
+      ...publicAuctionDateRange,
+      pageNo,
+      numOfRows: PUBLIC_AUCTION_PAGE_SIZE,
     });
+
+    if (requestId !== publicAuctionRequestId) return;
 
     renderPublicAuctions(data);
 
   } catch (error) {
+    if (requestId !== publicAuctionRequestId) return;
+
     console.error("온비드 공매 조회 실패:", error);
 
     if (status) {
       status.innerHTML = `
-  <strong> 온비드 공매 조회 실패</strong >
-    <p>${escapeAuctionHTML(error.message)}</p>
-`;
+        <strong>온비드 공매 조회 실패</strong>
+        <p>${escapeAuctionHTML(error.message)}</p>
+      `;
     }
 
-    if (list) {
-      list.innerHTML = `
-  <div class="empty-box" >
-    온비드 공고를 불러오지 못했습니다.
-          잠시 후 다시 시도해 주세요.
-        </div>
-  `;
-    }
+    list.innerHTML = `
+      <div class="empty-box">
+        온비드 공고를 불러오지 못했습니다.
+        잠시 후 다시 시도해 주세요.
+      </div>
+    `;
+
+    document.getElementById("auctionPagination")?.remove();
   }
 }
-
-// =========================================================
-// 화면 및 기능 초기화
-// =========================================================
 
 initNavigation();
 
@@ -327,15 +392,28 @@ renderAllLists = initSearchAndRecommend(
       return txResult;
     }
 
-    transactionsData = Array.isArray(txResult.items)
-      ? txResult.items
-      : [];
+    // 거래 API 실패 시 기존 데이터 보존
+    const searchRequestFailed =
+      Boolean(txResult?.error) &&
+      (!Array.isArray(txResult?.items) || txResult.items.length === 0);
 
-    liveListingsData = Array.isArray(listingResult.items)
+    if (!searchRequestFailed) {
+      transactionsData = Array.isArray(txResult?.items)
+        ? txResult.items
+        : [];
+
+      relativePriceAnalysis =
+        txResult.relativePriceAnalysis ?? null;
+    } else {
+      console.warn(
+        "[데이터 보호] 검색 API 실패 - 기존 거래 데이터 유지:",
+        txResult.error
+      );
+    }
+
+    liveListingsData = Array.isArray(listingResult?.items)
       ? listingResult.items
       : [];
-
-    relativePriceAnalysis = txResult.relativePriceAnalysis;
 
     applyDataModeUI(
       Boolean(txResult.isLive),
@@ -463,15 +541,29 @@ async function bootstrap() {
 
   // 최초 로딩 이후 더 최신 검색이 시작되지 않았을 때만 반영
   if (requestId === dataRequestId) {
-    transactionsData = Array.isArray(propRes?.items)
-      ? propRes.items
-      : [];
+    // 거래 API 실패 시 기존 거래 데이터 보존
+    const propertiesRequestFailed =
+      Boolean(propRes?.error) &&
+      (!Array.isArray(propRes?.items) || propRes.items.length === 0);
+
+    if (!propertiesRequestFailed) {
+      transactionsData = Array.isArray(propRes?.items)
+        ? propRes.items
+        : [];
+
+      relativePriceAnalysis =
+        propRes?.relativePriceAnalysis ?? null;
+
+    } else {
+      console.warn(
+        "[데이터 보호] 거래 API 실패 - 기존 데이터 유지:",
+        propRes.error
+      );
+    }
 
     liveListingsData = Array.isArray(listingRes?.items)
       ? listingRes.items
       : [];
-
-    relativePriceAnalysis = propRes?.relativePriceAnalysis ?? null;
 
     applyDataModeUI(
       Boolean(propRes?.isLive),
